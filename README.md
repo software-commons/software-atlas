@@ -51,3 +51,7 @@ Reproducible evaluations should pin input releases, mappings, models and scenari
 ## Decision scope
 
 Atlas would own its scenario models, methods and explanations. Use authorized releases, reviewed mappings and explicit assumptions. The proposal leaves the [mission](https://github.com/software-commons/.github/blob/main/docs/MISSION.md) unchanged. Its governance status remains open.
+
+## License and attribution
+
+For authorized original contributions, [Apache-2.0](LICENSE) covers code and tests. [CC BY 4.0](LICENSE-DATA) covers data and documentation. Credit Software Commons Software Atlas contributors and retain individual credits. See [NOTICE](NOTICE) for attribution, exclusions and upstream terms. Existing grants and specific notices remain in effect.

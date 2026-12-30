@@ -1,0 +1,26 @@
+Software Commons Software Atlas contributors
+https://github.com/software-commons/software-atlas
+
+Where the rights holders authorize licensing under this convention,
+original code and tests are licensed under the Apache License, Version
+2.0 (Apache-2.0, see LICENSE). Original data and documentation are
+licensed under Creative Commons Attribution 4.0 International
+(CC BY 4.0, see LICENSE-DATA and https://creativecommons.org/licenses/by/4.0/).
+For mixed files apply the appropriate terms to each part.
+
+For CC BY attribution use the project credit above, identify the edition
+or revision, link the repository and license, and indicate changes.
+Retain individual credits, attribution notices and applicable terms.
+
+Existing grants and more specific notices remain in effect. These terms
+do not cover third-party material, source captures, private evidence,
+trademarks or content for which permission is unresolved. Upstream
+documents, dependencies and shared policy templates retain their own
+terms. A reference or digest conveys no rights in the referenced work.
+No endorsement, scientific qualification or release approval is implied.
+
+The code license covers the original comparison client and tests.
+The data and documentation license covers authorized original example
+scenarios and guides. Private scenarios, user input, generated personal
+reports, external evidence and separately installed dependencies are
+outside this grant. Referenced indexes retain their own terms.
