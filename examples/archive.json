@@ -1,0 +1,310 @@
+{
+  "format": "atlas/1",
+  "id": "archive-migration",
+  "date": "2026-12-30",
+  "scope": "simulation",
+  "currency": "USD",
+  "horizon": 12,
+  "unit": "accession",
+  "requirements": [
+    {
+      "id": "preservation",
+      "domain": "capability",
+      "question": "Can the service retain the business identifier?"
+    },
+    {
+      "id": "scope",
+      "domain": "context",
+      "question": "Does the operating context match this team?"
+    },
+    {
+      "id": "units",
+      "domain": "measurement",
+      "question": "Are the effort units and denominators compatible?"
+    },
+    {
+      "id": "series",
+      "domain": "observation",
+      "question": "Is the comparison series applicable to this population?"
+    },
+    {
+      "id": "availability",
+      "domain": "software",
+      "question": "Are all required offerings available or is no purchase needed?"
+    },
+    {
+      "id": "outcome",
+      "domain": "task",
+      "question": "Can the method preserve accession identifiers across migrations?"
+    },
+    {
+      "id": "exceptions",
+      "domain": "workflow",
+      "question": "Is each exception routed for review?"
+    },
+    {
+      "id": "peak",
+      "domain": "workload",
+      "question": "Can 200 accessions be transferred within the peak hour?"
+    },
+    {
+      "id": "handoff",
+      "domain": "integration",
+      "question": "Does every required handoff preserve identity or is there no handoff?"
+    }
+  ],
+  "alternatives": [
+    {
+      "id": "manual",
+      "kind": "current",
+      "source": "Scenario estimates only",
+      "checks": {
+        "preservation": {
+          "state": "assumption",
+          "value": true,
+          "source": "Synthetic archive-migration case, manual, capability"
+        },
+        "scope": {
+          "state": "assumption",
+          "value": true,
+          "source": "Synthetic archive-migration case, manual, context"
+        },
+        "units": {
+          "state": "assumption",
+          "value": true,
+          "source": "Synthetic archive-migration case, manual, measurement"
+        },
+        "series": {
+          "state": "withdrawn",
+          "value": null,
+          "source": "Synthetic archive-migration case, manual, observation"
+        },
+        "availability": {
+          "state": "assumption",
+          "value": true,
+          "source": "Synthetic archive-migration case, manual, software"
+        },
+        "outcome": {
+          "state": "assumption",
+          "value": true,
+          "source": "Synthetic archive-migration case, manual, task"
+        },
+        "exceptions": {
+          "state": "assumption",
+          "value": true,
+          "source": "Synthetic archive-migration case, manual, workflow"
+        },
+        "peak": {
+          "state": "assumption",
+          "value": true,
+          "source": "Synthetic archive-migration case, manual, workload"
+        },
+        "handoff": {
+          "state": "assumption",
+          "value": true,
+          "source": "Synthetic archive-migration case, manual, integration"
+        }
+      },
+      "fixed": 30000,
+      "perUnit": 30,
+      "transition": 0,
+      "capacity": 18000,
+      "ratings": {
+        "familiarity": 10
+      }
+    },
+    {
+      "id": "script",
+      "kind": "adoption",
+      "source": "Scenario estimates only",
+      "checks": {
+        "preservation": {
+          "state": "assumption",
+          "value": true,
+          "source": "Synthetic archive-migration case, script, capability"
+        },
+        "scope": {
+          "state": "assumption",
+          "value": true,
+          "source": "Synthetic archive-migration case, script, context"
+        },
+        "units": {
+          "state": "assumption",
+          "value": true,
+          "source": "Synthetic archive-migration case, script, measurement"
+        },
+        "series": {
+          "state": "assumption",
+          "value": true,
+          "source": "Synthetic archive-migration case, script, observation"
+        },
+        "availability": {
+          "state": "assumption",
+          "value": true,
+          "source": "Synthetic archive-migration case, script, software"
+        },
+        "outcome": {
+          "state": "assumption",
+          "value": true,
+          "source": "Synthetic archive-migration case, script, task"
+        },
+        "exceptions": {
+          "state": "assumption",
+          "value": true,
+          "source": "Synthetic archive-migration case, script, workflow"
+        },
+        "peak": {
+          "state": "assumption",
+          "value": true,
+          "source": "Synthetic archive-migration case, script, workload"
+        },
+        "handoff": {
+          "state": "assumption",
+          "value": true,
+          "source": "Synthetic archive-migration case, script, integration"
+        }
+      },
+      "fixed": 20000,
+      "perUnit": 16,
+      "transition": 24000,
+      "capacity": 18000,
+      "ratings": {
+        "familiarity": 7
+      }
+    },
+    {
+      "id": "batch-tool",
+      "kind": "product",
+      "source": "Scenario estimates only",
+      "checks": {
+        "preservation": {
+          "state": "assumption",
+          "value": true,
+          "source": "Synthetic archive-migration case, batch-tool, capability"
+        },
+        "scope": {
+          "state": "assumption",
+          "value": true,
+          "source": "Synthetic archive-migration case, batch-tool, context"
+        },
+        "units": {
+          "state": "assumption",
+          "value": true,
+          "source": "Synthetic archive-migration case, batch-tool, measurement"
+        },
+        "series": {
+          "state": "assumption",
+          "value": true,
+          "source": "Synthetic archive-migration case, batch-tool, observation"
+        },
+        "availability": {
+          "state": "assumption",
+          "value": true,
+          "source": "Synthetic archive-migration case, batch-tool, software"
+        },
+        "outcome": {
+          "state": "assumption",
+          "value": true,
+          "source": "Synthetic archive-migration case, batch-tool, task"
+        },
+        "exceptions": {
+          "state": "assumption",
+          "value": true,
+          "source": "Synthetic archive-migration case, batch-tool, workflow"
+        },
+        "peak": {
+          "state": "assumption",
+          "value": true,
+          "source": "Synthetic archive-migration case, batch-tool, workload"
+        },
+        "handoff": {
+          "state": "assumption",
+          "value": true,
+          "source": "Synthetic archive-migration case, batch-tool, integration"
+        }
+      },
+      "fixed": 31000,
+      "perUnit": 7,
+      "transition": 60000,
+      "capacity": 18000,
+      "ratings": {
+        "familiarity": 3
+      }
+    },
+    {
+      "id": "vendor-pair",
+      "kind": "combination",
+      "source": "Scenario estimates only",
+      "checks": {
+        "preservation": {
+          "state": "assumption",
+          "value": true,
+          "source": "Synthetic archive-migration case, vendor-pair, capability"
+        },
+        "scope": {
+          "state": "assumption",
+          "value": true,
+          "source": "Synthetic archive-migration case, vendor-pair, context"
+        },
+        "units": {
+          "state": "incompatible",
+          "value": null,
+          "source": "Synthetic archive-migration case, vendor-pair, measurement"
+        },
+        "series": {
+          "state": "assumption",
+          "value": true,
+          "source": "Synthetic archive-migration case, vendor-pair, observation"
+        },
+        "availability": {
+          "state": "assumption",
+          "value": true,
+          "source": "Synthetic archive-migration case, vendor-pair, software"
+        },
+        "outcome": {
+          "state": "assumption",
+          "value": true,
+          "source": "Synthetic archive-migration case, vendor-pair, task"
+        },
+        "exceptions": {
+          "state": "assumption",
+          "value": true,
+          "source": "Synthetic archive-migration case, vendor-pair, workflow"
+        },
+        "peak": {
+          "state": "assumption",
+          "value": true,
+          "source": "Synthetic archive-migration case, vendor-pair, workload"
+        },
+        "handoff": {
+          "state": "assumption",
+          "value": true,
+          "source": "Synthetic archive-migration case, vendor-pair, integration"
+        }
+      },
+      "fixed": 15000,
+      "perUnit": 5,
+      "transition": 0,
+      "capacity": 18000,
+      "ratings": {
+        "familiarity": 2
+      }
+    }
+  ],
+  "trials": [
+    {
+      "id": "weekly-batches",
+      "volume": 1000,
+      "weights": {
+        "familiarity": 0
+      }
+    },
+    {
+      "id": "backlog",
+      "volume": 5000,
+      "weights": {
+        "familiarity": 0
+      }
+    }
+  ]
+}

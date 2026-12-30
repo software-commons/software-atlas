@@ -1,0 +1,435 @@
+{
+  "format": "atlas/1",
+  "id": "invoice-reconciliation",
+  "date": "2026-12-30",
+  "scope": "simulation",
+  "currency": "USD",
+  "horizon": 12,
+  "unit": "invoice",
+  "requirements": [
+    {
+      "id": "preservation",
+      "domain": "capability",
+      "question": "Can the service retain the business identifier?"
+    },
+    {
+      "id": "scope",
+      "domain": "context",
+      "question": "Does the operating context match this team?"
+    },
+    {
+      "id": "units",
+      "domain": "measurement",
+      "question": "Are the effort units and denominators compatible?"
+    },
+    {
+      "id": "series",
+      "domain": "observation",
+      "question": "Is the comparison series applicable to this population?"
+    },
+    {
+      "id": "availability",
+      "domain": "software",
+      "question": "Are all required offerings available or is no purchase needed?"
+    },
+    {
+      "id": "outcome",
+      "domain": "task",
+      "question": "Can this method reconcile each invoice without duplicate posting?"
+    },
+    {
+      "id": "exceptions",
+      "domain": "workflow",
+      "question": "Is each exception routed for review?"
+    },
+    {
+      "id": "peak",
+      "domain": "workload",
+      "question": "Can this method process 90 invoices in the peak minute?"
+    },
+    {
+      "id": "handoff",
+      "domain": "integration",
+      "question": "Does every required handoff preserve identity or is there no handoff?"
+    }
+  ],
+  "alternatives": [
+    {
+      "id": "current",
+      "kind": "current",
+      "source": "Scenario estimates only",
+      "checks": {
+        "preservation": {
+          "state": "assumption",
+          "value": true,
+          "source": "Synthetic invoice-reconciliation case, current, capability"
+        },
+        "scope": {
+          "state": "assumption",
+          "value": true,
+          "source": "Synthetic invoice-reconciliation case, current, context"
+        },
+        "units": {
+          "state": "assumption",
+          "value": true,
+          "source": "Synthetic invoice-reconciliation case, current, measurement"
+        },
+        "series": {
+          "state": "assumption",
+          "value": true,
+          "source": "Synthetic invoice-reconciliation case, current, observation"
+        },
+        "availability": {
+          "state": "assumption",
+          "value": true,
+          "source": "Synthetic invoice-reconciliation case, current, software"
+        },
+        "outcome": {
+          "state": "assumption",
+          "value": true,
+          "source": "Synthetic invoice-reconciliation case, current, task"
+        },
+        "exceptions": {
+          "state": "assumption",
+          "value": true,
+          "source": "Synthetic invoice-reconciliation case, current, workflow"
+        },
+        "peak": {
+          "state": "assumption",
+          "value": true,
+          "source": "Synthetic invoice-reconciliation case, current, workload"
+        },
+        "handoff": {
+          "state": "assumption",
+          "value": true,
+          "source": "Synthetic invoice-reconciliation case, current, integration"
+        }
+      },
+      "fixed": 100000,
+      "perUnit": 86,
+      "transition": 0,
+      "capacity": 18000,
+      "ratings": {
+        "familiarity": 10
+      }
+    },
+    {
+      "id": "drop-reentry",
+      "kind": "simpler",
+      "source": "Scenario estimates only",
+      "checks": {
+        "preservation": {
+          "state": "assumption",
+          "value": true,
+          "source": "Synthetic invoice-reconciliation case, drop-reentry, capability"
+        },
+        "scope": {
+          "state": "assumption",
+          "value": true,
+          "source": "Synthetic invoice-reconciliation case, drop-reentry, context"
+        },
+        "units": {
+          "state": "assumption",
+          "value": true,
+          "source": "Synthetic invoice-reconciliation case, drop-reentry, measurement"
+        },
+        "series": {
+          "state": "assumption",
+          "value": true,
+          "source": "Synthetic invoice-reconciliation case, drop-reentry, observation"
+        },
+        "availability": {
+          "state": "assumption",
+          "value": true,
+          "source": "Synthetic invoice-reconciliation case, drop-reentry, software"
+        },
+        "outcome": {
+          "state": "assumption",
+          "value": true,
+          "source": "Synthetic invoice-reconciliation case, drop-reentry, task"
+        },
+        "exceptions": {
+          "state": "assumption",
+          "value": true,
+          "source": "Synthetic invoice-reconciliation case, drop-reentry, workflow"
+        },
+        "peak": {
+          "state": "assumption",
+          "value": true,
+          "source": "Synthetic invoice-reconciliation case, drop-reentry, workload"
+        },
+        "handoff": {
+          "state": "assumption",
+          "value": true,
+          "source": "Synthetic invoice-reconciliation case, drop-reentry, integration"
+        }
+      },
+      "fixed": 120000,
+      "perUnit": 64,
+      "transition": 40000,
+      "capacity": 18000,
+      "ratings": {
+        "familiarity": 9
+      }
+    },
+    {
+      "id": "single",
+      "kind": "product",
+      "source": "Scenario estimates only",
+      "checks": {
+        "preservation": {
+          "state": "assumption",
+          "value": true,
+          "source": "Synthetic invoice-reconciliation case, single, capability"
+        },
+        "scope": {
+          "state": "assumption",
+          "value": true,
+          "source": "Synthetic invoice-reconciliation case, single, context"
+        },
+        "units": {
+          "state": "assumption",
+          "value": true,
+          "source": "Synthetic invoice-reconciliation case, single, measurement"
+        },
+        "series": {
+          "state": "assumption",
+          "value": true,
+          "source": "Synthetic invoice-reconciliation case, single, observation"
+        },
+        "availability": {
+          "state": "assumption",
+          "value": true,
+          "source": "Synthetic invoice-reconciliation case, single, software"
+        },
+        "outcome": {
+          "state": "assumption",
+          "value": true,
+          "source": "Synthetic invoice-reconciliation case, single, task"
+        },
+        "exceptions": {
+          "state": "assumption",
+          "value": true,
+          "source": "Synthetic invoice-reconciliation case, single, workflow"
+        },
+        "peak": {
+          "state": "assumption",
+          "value": true,
+          "source": "Synthetic invoice-reconciliation case, single, workload"
+        },
+        "handoff": {
+          "state": "assumption",
+          "value": true,
+          "source": "Synthetic invoice-reconciliation case, single, integration"
+        }
+      },
+      "fixed": 260000,
+      "perUnit": 49,
+      "transition": 90000,
+      "capacity": 18000,
+      "ratings": {
+        "familiarity": 6
+      }
+    },
+    {
+      "id": "lossy-link",
+      "kind": "combination",
+      "source": "Scenario estimates only",
+      "checks": {
+        "preservation": {
+          "state": "assumption",
+          "value": false,
+          "source": "Synthetic invoice-reconciliation case, lossy-link, capability"
+        },
+        "scope": {
+          "state": "assumption",
+          "value": true,
+          "source": "Synthetic invoice-reconciliation case, lossy-link, context"
+        },
+        "units": {
+          "state": "assumption",
+          "value": true,
+          "source": "Synthetic invoice-reconciliation case, lossy-link, measurement"
+        },
+        "series": {
+          "state": "assumption",
+          "value": true,
+          "source": "Synthetic invoice-reconciliation case, lossy-link, observation"
+        },
+        "availability": {
+          "state": "assumption",
+          "value": true,
+          "source": "Synthetic invoice-reconciliation case, lossy-link, software"
+        },
+        "outcome": {
+          "state": "assumption",
+          "value": true,
+          "source": "Synthetic invoice-reconciliation case, lossy-link, task"
+        },
+        "exceptions": {
+          "state": "assumption",
+          "value": true,
+          "source": "Synthetic invoice-reconciliation case, lossy-link, workflow"
+        },
+        "peak": {
+          "state": "unknown",
+          "value": null,
+          "source": "Synthetic invoice-reconciliation case, lossy-link, workload"
+        },
+        "handoff": {
+          "state": "assumption",
+          "value": false,
+          "source": "Synthetic invoice-reconciliation case, lossy-link, integration"
+        }
+      },
+      "fixed": 40000,
+      "perUnit": 15,
+      "transition": 20000,
+      "capacity": 18000,
+      "ratings": {
+        "familiarity": 7
+      }
+    },
+    {
+      "id": "untested-link",
+      "kind": "combination",
+      "source": "Scenario estimates only",
+      "checks": {
+        "preservation": {
+          "state": "assumption",
+          "value": true,
+          "source": "Synthetic invoice-reconciliation case, untested-link, capability"
+        },
+        "scope": {
+          "state": "assumption",
+          "value": true,
+          "source": "Synthetic invoice-reconciliation case, untested-link, context"
+        },
+        "units": {
+          "state": "assumption",
+          "value": true,
+          "source": "Synthetic invoice-reconciliation case, untested-link, measurement"
+        },
+        "series": {
+          "state": "assumption",
+          "value": true,
+          "source": "Synthetic invoice-reconciliation case, untested-link, observation"
+        },
+        "availability": {
+          "state": "assumption",
+          "value": true,
+          "source": "Synthetic invoice-reconciliation case, untested-link, software"
+        },
+        "outcome": {
+          "state": "assumption",
+          "value": true,
+          "source": "Synthetic invoice-reconciliation case, untested-link, task"
+        },
+        "exceptions": {
+          "state": "assumption",
+          "value": true,
+          "source": "Synthetic invoice-reconciliation case, untested-link, workflow"
+        },
+        "peak": {
+          "state": "unknown",
+          "value": null,
+          "source": "Synthetic invoice-reconciliation case, untested-link, workload"
+        },
+        "handoff": {
+          "state": "assumption",
+          "value": true,
+          "source": "Synthetic invoice-reconciliation case, untested-link, integration"
+        }
+      },
+      "fixed": 110000,
+      "perUnit": 20,
+      "transition": 40000,
+      "capacity": 18000,
+      "ratings": {
+        "familiarity": 8
+      }
+    },
+    {
+      "id": "verified-path",
+      "kind": "combination",
+      "source": "Scenario estimates only",
+      "checks": {
+        "preservation": {
+          "state": "assumption",
+          "value": true,
+          "source": "Synthetic invoice-reconciliation case, verified-path, capability"
+        },
+        "scope": {
+          "state": "assumption",
+          "value": true,
+          "source": "Synthetic invoice-reconciliation case, verified-path, context"
+        },
+        "units": {
+          "state": "assumption",
+          "value": true,
+          "source": "Synthetic invoice-reconciliation case, verified-path, measurement"
+        },
+        "series": {
+          "state": "assumption",
+          "value": true,
+          "source": "Synthetic invoice-reconciliation case, verified-path, observation"
+        },
+        "availability": {
+          "state": "assumption",
+          "value": true,
+          "source": "Synthetic invoice-reconciliation case, verified-path, software"
+        },
+        "outcome": {
+          "state": "assumption",
+          "value": true,
+          "source": "Synthetic invoice-reconciliation case, verified-path, task"
+        },
+        "exceptions": {
+          "state": "assumption",
+          "value": true,
+          "source": "Synthetic invoice-reconciliation case, verified-path, workflow"
+        },
+        "peak": {
+          "state": "assumption",
+          "value": true,
+          "source": "Synthetic invoice-reconciliation case, verified-path, workload"
+        },
+        "handoff": {
+          "state": "assumption",
+          "value": true,
+          "source": "Synthetic invoice-reconciliation case, verified-path, integration"
+        }
+      },
+      "fixed": 200000,
+      "perUnit": 50,
+      "transition": 100000,
+      "capacity": 18000,
+      "ratings": {
+        "familiarity": 4
+      }
+    }
+  ],
+  "trials": [
+    {
+      "id": "stated",
+      "volume": 12000,
+      "weights": {
+        "familiarity": 0
+      }
+    },
+    {
+      "id": "training-limited",
+      "volume": 12000,
+      "weights": {
+        "familiarity": 25000
+      }
+    },
+    {
+      "id": "lower-volume",
+      "volume": 3000,
+      "weights": {
+        "familiarity": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+name: Atlas
+on:
+  pull_request:
+  merge_group:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    name: Scenario replay
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+          path: atlas
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          repository: software-commons/commons-engine
+          ref: b355a05503c26869b1909bf85651a12dc406533e
+          persist-credentials: false
+          path: engine
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install setuptools==80.9.0 wheel==0.45.1
+          python -m pip install --no-index --no-build-isolation ./engine ./atlas
+          python -I -B -m unittest discover -s atlas/tests -v
+          software-atlas atlas/examples/invoices.json
+          software-atlas atlas/examples/improvement.json --format json
+          software-atlas atlas/examples/archive.json --format csv
