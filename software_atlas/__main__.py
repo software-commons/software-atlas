@@ -5,7 +5,15 @@ import sys
 from pathlib import Path
 
 from commons_engine import Approval, DataError, Engine, encode, parse
-from . import evaluate
+from . import MappingPlan, evaluate
+
+
+def read_input(path, limit=8 * 1024 * 1024):
+    with Path(path).open("rb") as stream:
+        raw = stream.read(limit + 1)
+    if len(raw) > limit:
+        raise DataError("Input exceeds size limit")
+    return raw
 
 
 def bind(packages, approvals):
@@ -13,7 +21,7 @@ def bind(packages, approvals):
     for key, receipt, digest in approvals:
         if key in trust:
             raise DataError("Duplicate approval")
-        trust[key] = Approval(Path(receipt).read_bytes(), expected_sha256=digest)
+        trust[key] = Approval(read_input(receipt), expected_sha256=digest)
     engines = {}
     for key, domain, path in packages:
         if key in engines:
@@ -49,15 +57,39 @@ def main():
     parser.add_argument("--package", action="append", nargs=3, default=[], metavar=("TOKEN", "DOMAIN", "PATH"))
     parser.add_argument("--approval", action="append", nargs=3, default=[],
                         metavar=("TOKEN", "RECEIPT", "TRUSTED_SHA256"))
-    parser.add_argument("--format", choices=("summary", "json", "csv"), default="summary")
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--inspect-mapping", type=Path, help="read outcome labels without review decisions")
+    group.add_argument("--mapping", nargs=2, metavar=("FILE", "TRUSTED_SHA256"))
+    parser.add_argument("--format", choices=("summary", "json", "csv", "html", "sensitivity", "template"),
+                        default="summary")
+    parser.add_argument("--output", type=Path, help="Create a new report file without overwriting an existing file")
     args = parser.parse_args()
     try:
-        report = evaluate(parse(args.scenario.read_bytes()), engines=bind(args.package, args.approval))
+        mapping = None
+        if args.inspect_mapping:
+            mapping = MappingPlan(read_input(args.inspect_mapping))
+        elif args.mapping:
+            mapping = MappingPlan(read_input(args.mapping[0]), expected_sha256=args.mapping[1])
+        report = evaluate(parse(read_input(args.scenario)), engines=bind(args.package, args.approval), mapping=mapping)
         if args.format == "json":
-            sys.stdout.buffer.write(encode(report))
+            data = encode(report)
+        elif args.format == "template":
+            from .mapping import template
+            data = encode(template(report))
+        elif args.format == "html":
+            from .html_report import render
+            data = render(report).encode("utf8")
+        elif args.format == "sensitivity":
+            from .sensitivity import sensitivity
+            data = encode(sensitivity(report))
         elif args.format == "csv":
-            export(report, sys.stdout)
+            import io
+            table = io.StringIO()
+            export(report, table)
+            data = table.getvalue().encode("utf8")
         else:
+            if args.output:
+                parser.error("Choose html, json, csv, template or sensitivity for file output")
             print(report["scenario"]["id"], "|", report["scope"], "|", report["scenario"]["currency"],
                   "in minor units")
             for trial, result in report["trials"].items():
@@ -75,6 +107,12 @@ def main():
                               f"net {delta['netSavings']}, sustained payback months "
                               f"{payback if payback is not None else 'never'}")
             print("\n" + " ".join(report["limitations"]))
+            return
+        if args.output:
+            with args.output.open("xb") as stream:
+                stream.write(data)
+        else:
+            sys.stdout.buffer.write(data)
     except (OSError, ValueError, RecursionError) as exc:
         parser.error(str(exc))
 

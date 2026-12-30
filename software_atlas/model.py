@@ -3,6 +3,8 @@ from datetime import date
 import re
 
 from commons_engine import DataError, Engine, digest, encode, parse
+from . import mapping as mapping_rules
+from .mapping import MappingPlan, interpret
 
 BASE = {"capability", "context", "measurement", "observation", "software",
         "task", "workflow", "workload"}
@@ -44,7 +46,7 @@ def unique(rows, label):
     return result
 
 
-def evidence(item, domain, engines):
+def evidence(item, domain, engines, rule):
     """Never let a scenario supply its own certified outcome or choose files to open."""
     if item is None:
         return None, {"state": "absent"}
@@ -58,7 +60,8 @@ def evidence(item, domain, engines):
         require(re.fullmatch("[0-9a-f]{64}", text(item["digest"])), "Invalid document digest")
         require(type(item["inputs"]) is dict, "Expected operation inputs")
         if token not in engines:
-            return None, {"state": "absent", "request": item}
+            return None, {"state": "absent", "request": item,
+                          "interpretation": {"meaning": "unavailable", "gaps": ["missing-package"], "rule": rule}}
         owner, engine = engines[token]
         require(isinstance(engine, Engine), "Expected a trusted host engine")
         identity = engine.identity
@@ -66,9 +69,7 @@ def evidence(item, domain, engines):
                 identity["edition"] == item["edition"] and identity["sha256"] == item["digest"],
                 f"Owner, release or digest mismatch for {token}")
         answer = engine.run(item["operation"], **item["inputs"])
-        require(type(answer["value"]) is bool or answer["value"] is None, "Expected a boolean operation")
-        result = answer["value"] if answer["status"] == "qualified" else None
-        return result, {"state": answer["status"], "request": item, "result": answer}
+        return None, {"state": answer["status"], "request": item, "result": answer}
     fields(item, "state value source", domain)
     text(item["source"])
     require(state in MISSING | {"assumption", "hypothesis"}, "Unverified evidence state")
@@ -124,10 +125,19 @@ def validate(scenario):
     return requirements, choices, trials
 
 
-def assess(option, requirements, engines, scope):
+def assess(option, readings, engines, scope, mappings, clock):
     passed, failures, unknown, sources = [], [], [], {}
-    for key, rule in requirements.items():
-        value, trace = evidence(option["checks"].get(key), rule["domain"], engines)
+    for key, (value, trace) in readings.items():
+        if "result" in trace:
+            binding = mappings.get((option["id"], key))
+            value, trace["interpretation"] = interpret(trace["result"], binding, clock)
+            if value is not None:
+                # Bracket the shared instant with reader checks of every decisive
+                # receipt, including any dependencies that appear only in traces.
+                item = trace["request"]
+                _, engine = engines[item["package"]]
+                replay = engine.run(item["operation"], **item["inputs"])
+                require(encode(replay) == encode(trace["result"]), "Reader changed during evaluation")
         sources[key] = trace
         if trace["state"] == "hypothesis":
             require(option["kind"] == "proposal", "Only proposals may use hypothetical features")
@@ -189,11 +199,18 @@ def improvement(candidate, baseline, proposal, incumbent, horizon):
             "commonCapacity": min(candidate["capacity"], baseline["capacity"])}
 
 
-def evaluate(scenario, *, engines=None):
-    """Evaluate local inputs. Engines map a host-chosen token to (domain, Engine)."""
+def evaluate(scenario, *, engines=None, mapping=None):
+    """Evaluate local inputs. Host mappings and approved readers are separate from the scenario."""
     scenario = parse(encode(scenario))
     requirements, choices, trials = validate(scenario)
-    findings = {k: assess(o, requirements, engines or {}, scenario["scope"]) for k, o in choices.items()}
+    require(mapping is None or isinstance(mapping, MappingPlan), "Expected a host mapping plan")
+    rules, mapping_digest = mapping.bind(scenario) if mapping is not None else ({}, None)
+    engines = dict(engines or {})
+    readings = {k: {q: evidence(o["checks"].get(q), req["domain"], engines, rules.get((k, q)))
+                    for q, req in requirements.items()} for k, o in choices.items()}
+    clock = mapping_rules.now() if any(r["decision"] is not None for r in rules.values()) else None
+    findings = {k: assess(o, readings[k], engines, scenario["scope"], rules, clock)
+                for k, o in choices.items()}
     results = {}
     for name, trial in trials.items():
         table = {k: cost(o, findings[k], trial, scenario["horizon"]) for k, o in choices.items()}
@@ -211,6 +228,8 @@ def evaluate(scenario, *, engines=None):
         results[name] = dict(alternatives=table, selection=status, leaders=leaders,
                              hypotheticalComparisons=comparisons)
     return {"model": "atlas/1", "scenario": scenario, "sha256": digest(encode(scenario)),
+            **({"mapping_sha256": mapping_digest} if mapping_digest else {}),
+            **({"evaluated_at": clock.isoformat()} if clock is not None else {}),
             "checks": findings, "trials": results, "scope": scenario["scope"],
             "limitations": ["Limited to the supplied alternatives, time horizon and assumptions.",
                             "No population estimate or observed benefit is inferred.",

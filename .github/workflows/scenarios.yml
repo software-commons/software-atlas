@@ -34,3 +34,7 @@ jobs:
           software-atlas atlas/examples/invoices.json
           software-atlas atlas/examples/improvement.json --format json
           software-atlas atlas/examples/archive.json --format csv
+          software-atlas atlas/examples/improvement.json --format html --output report.html
+          software-atlas atlas/examples/improvement.json --format sensitivity --output windows.json
+          software-atlas atlas/examples/correction/scenario.json --inspect-mapping atlas/examples/correction/mapping.json
+          software-atlas atlas/examples/correction/scenario.json --format template --output inspection.json

@@ -8,18 +8,24 @@ from that exact commit in a sibling directory. In a fresh environment run
 python -m pip install --no-index --no-build-isolation ../commons-engine .
 python -m unittest discover -s tests -v
 software-atlas examples/invoices.json
-software-atlas examples/improvement.json --format json > evaluation.json
-software-atlas examples/archive.json --format csv > alternatives.csv
+software-atlas examples/improvement.json --format json --output evaluation.json
+software-atlas examples/improvement.json --format html --output comparison.html
+software-atlas examples/improvement.json --format sensitivity --output windows.json
+software-atlas examples/archive.json --format csv --output alternatives.csv
 ```
 
 Use `python -m software_atlas` if the entry point is outside PATH. The summary
 shows excluded and unverified choices. JSON retains every request, response,
 source, assumption and trial. CSV is a table of alternatives for analysis.
-Keep private scenarios and exported results outside this checkout.
+The [HTML report](report.md) works offline. [Sensitivity analysis](sensitivity.md)
+tracks all leading alternatives, ties and capacity limits as volume varies.
+File exports use UTF-8 and require a new path. Choose a private location
+outside the checkout for your scenarios and results. The CLI limits each
+scenario, mapping file and approval receipt to 8 MiB.
 
 ## Make a scenario
 
-Copy [the invoice example](examples/invoices.json). All examples are synthetic.
+Copy [the invoice example](examples/invoices.json). All business cases are synthetic.
 Set an ISO date, currency, positive horizon in months and a single volume unit.
 Allocate unique identifiers for alternatives, requirements and trials.
 List all nonnegotiable questions. Include Capability, Context, Measurement,
@@ -54,7 +60,8 @@ Net savings include transition costs. Sustained payback is the first whole
 month at which cumulative savings become and stay nonnegative under constant
 rates. Break-even volume solves the linear cost inequality for the configured
 horizon, before capacity and other feasibility constraints. Recheck those
-constraints and the best alternative at the new volume. Use additional trials
+constraints and the best alternative at the new volume. Use the sensitivity
+export for these recalculated ranges under fixed assumptions. Add trials
 for cost and preference sensitivity or a separate scenario for changed
 assumptions. Neither proposal features nor estimated savings become observations.
 
@@ -78,15 +85,56 @@ the digest, dataset, edition, operation and inputs from a reviewed mapping.
 }
 ```
 
-Pass `--package offer software PATH` and, only with an independently
-authorized current receipt, `--approval offer RECEIPT TRUSTED_SHA256`.
-Never take the approval pin from the package. The host must check mapping
-scope, rights, applicability and withdrawals. The host decides which files
-to load. The common reader verifies the current receipt and package.
-A mismatched owner, edition or digest stops evaluation. A missing package
-or unqualified response leaves the check unknown. Only a qualified Boolean
-response supplies a decision. A new compatible edition needs a new mapping
-and pins. The scenario date is descriptive and cannot backdate approval.
+Use `--package offer software PATH` to attach an index. The host chooses
+the local path and declares the domain. A mismatched domain, dataset,
+edition or digest stops evaluation. A missing package or unqualified
+response leaves the check unknown. The [correction exercise](examples/correction/README.md)
+works with or without local copies of its four candidate indexes.
+
+## Review the meaning of a response
+
+Starting with 0.1.0.dev2, even qualified Boolean answers require a reviewed
+mapping. A reader can verify that an operation returned true without
+establishing that the operation answers your particular question.
+
+```sh
+software-atlas examples/correction/scenario.json --format template --output draft.json
+software-atlas examples/correction/scenario.json --inspect-mapping examples/correction/mapping.json --format json --output inspection.json
+```
+
+Generating a template leaves every decision null. With local packages,
+observed values start in the unknown group. Review the exact operation,
+inputs, record, domain and question. Put each Boolean or named outcome
+in at most one of `positive`, `negative` or `unknown` and record the reason.
+Use one outcome type per rule. Null, unmapped and uncertain results stay
+open. Inspection mode rejects any file containing a review decision.
+
+An `atlas-mappings/1` file binds the entire scenario and each index request
+by SHA-256 of the Commons Engine canonical encoding. Rules are keyed by
+option and requirement. Any change to the scenario requires a fresh review,
+including changes to edition, cost or scope. The JSON report records the
+mapping file digest and the interpretation and remaining gaps for each call.
+
+For a real decision the host must independently verify authority, scope,
+withdrawals, current rights and applicability. It supplies both
+`--approval offer RECEIPT TRUSTED_SHA256` and `--mapping FILE TRUSTED_SHA256`.
+Obtain the trusted hashes of the exact file bytes through independent review.
+Hashes in candidate material provide no authority. Keep approval records
+outside the scenario. Each reviewed rule's decision has these fields.
+
+* `receipts` lists the sorted unique current reader receipt hashes for the
+  operation and all traced inputs. Historical replay cannot grant current use.
+* `from` is inclusive. `until` and any non-null `withdrawn` time are exclusive.
+  Use UTC whole seconds in the form `YYYY-MM-DDTHH:MM:SSZ`. Evaluation uses
+  one host clock reading for all decisions. The JSON report records that
+  instant as `evaluated_at`. Every decisive reader and its traced inputs
+  must return the same qualified response on both sides of that instant.
+  The scenario date cannot backdate approval.
+* `rights`, `applicability` and `review` identify the host's decision records
+  by SHA-256. Atlas checks the format and binding of the references. The host
+  verifies their contents and must remove superseded pins from circulation.
+
+## Use the Python API
 
 ```python
 from pathlib import Path
@@ -99,6 +147,9 @@ assert report["trials"]["stated"]["leaders"] == ["verified-path"]
 ```
 
 For the API pass `engines={"offer": ("software", engine)}` with a host-opened
-Engine instance. Preserve all original releases, the host's approval inventory,
+Engine instance. Pass `mapping=MappingPlan(raw)` for inspection or
+`mapping=MappingPlan(raw, expected_sha256=trusted_pin)` from
+`software_atlas` for an independently reviewed file. Preserve the exact
+mapping bytes, original releases, the host's approval inventory,
 reader version and reports for replay. This development build supplies no
 approved real-world mappings, endorsement, publication or independent decision.

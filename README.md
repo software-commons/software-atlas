@@ -4,7 +4,9 @@ Software Atlas is a proposed decision-support product for understanding software
 
 ## Development status
 
-The [local evaluation client](GUIDE.md) compares alternatives and proposed improvements using explicit scenario inputs. Try the three offline examples. They use synthetic assumptions. Governance, real release mappings and independent qualification remain open.
+The [local evaluation client](GUIDE.md) compares alternatives and proposed improvements using explicit scenario inputs. Run three synthetic scenarios offline, inspect the [HTML report](report.md) or calculate [break-even windows](sensitivity.md) as preferences and capacity change the result.
+
+The [CSV correction exercise](examples/correction/README.md) adds 25 requests across four candidate indexes. It explains why both trials withhold a recommendation, even when some readers return positive answers. Governance, independent qualification and approved release mappings remain open.
 
 ## Vision
 

@@ -1,0 +1,426 @@
+{
+  "format": "atlas-mappings/1",
+  "scenario": "eb7f288cd4744d24d4be2cef77e4f7e2c94ea0a2e140b70b2c069123987e7c53",
+  "rules": [
+    {
+      "option": "desk-review",
+      "requirement": "can-correct",
+      "positive": [
+        "eligible"
+      ],
+      "negative": [
+        "ineligible"
+      ],
+      "unknown": [
+        "conflicting",
+        "inapplicable",
+        "retired",
+        "unknown"
+      ],
+      "reason": "Only established prerequisites allow this method. An explicit unmet prerequisite blocks it. A contradiction or unavailable method leaves eligibility open.",
+      "request": "a541e48627ebb3e9571abf2b597ac2821ec2e062b49e81de9b8678f866997134",
+      "decision": null
+    },
+    {
+      "option": "desk-review",
+      "requirement": "correction-finished",
+      "positive": [
+        "complete"
+      ],
+      "negative": [
+        "cancelled",
+        "failed"
+      ],
+      "unknown": [
+        "conflicting",
+        "inapplicable",
+        "partial",
+        "retired",
+        "unknown"
+      ],
+      "reason": "Require the correction itself on this attempt. Cancellation and failure defeat this requirement. A partial or contradictory account cannot settle it.",
+      "request": "54891c3207847ddde8cb869b28035095c9d72df9360170610884ccae63823abd",
+      "decision": null
+    },
+    {
+      "option": "desk-review",
+      "requirement": "matched-setting",
+      "positive": [
+        true
+      ],
+      "negative": [
+        false
+      ],
+      "unknown": [],
+      "reason": "Compare only the setting named in the local replication plan. A mismatch is a mismatch to that plan. It says nothing about a person's ability.",
+      "request": "87a40e22951d2fa5accccf57d5ea35dd62e12ecebeda09301184bd7e1abb85d5",
+      "decision": null
+    },
+    {
+      "option": "desk-review",
+      "requirement": "comment-encoding",
+      "positive": [
+        "expressible"
+      ],
+      "negative": [
+        "excluded"
+      ],
+      "unknown": [
+        "unresolved"
+      ],
+      "reason": "An explicit profile exclusion defeats the chosen representation. Missing coverage leaves the encoding open. Expressibility alone cannot establish preservation by an importer.",
+      "request": "c596377f18f95666f15d0ff48b79da3a2ce8b61706b561236579c2b9a1f59c92",
+      "decision": null
+    },
+    {
+      "option": "desk-review",
+      "requirement": "standard-window",
+      "positive": [
+        true
+      ],
+      "negative": [
+        false
+      ],
+      "unknown": [],
+      "reason": "Use only the standard channel on the specified calendar day. Missing endpoints cannot establish coverage. Expiry makes no statement about execution or extended maintenance.",
+      "request": "24184da0955e8a63d9f6e25414be53d9528430fe7d59c9c0116a927261aafec1",
+      "decision": null
+    },
+    {
+      "option": "plain-copy",
+      "requirement": "can-correct",
+      "positive": [
+        "eligible"
+      ],
+      "negative": [
+        "ineligible"
+      ],
+      "unknown": [
+        "conflicting",
+        "inapplicable",
+        "retired",
+        "unknown"
+      ],
+      "reason": "Only established prerequisites allow this method. An explicit unmet prerequisite blocks it. A contradiction or unavailable method leaves eligibility open.",
+      "request": "a64a90ab4cde8eca2a2475e373b6ba73de1f1515cae6f0413114fbd166ac0cae",
+      "decision": null
+    },
+    {
+      "option": "plain-copy",
+      "requirement": "correction-finished",
+      "positive": [
+        "complete"
+      ],
+      "negative": [
+        "cancelled",
+        "failed"
+      ],
+      "unknown": [
+        "conflicting",
+        "inapplicable",
+        "partial",
+        "retired",
+        "unknown"
+      ],
+      "reason": "Require the correction itself on this attempt. Cancellation and failure defeat this requirement. A partial or contradictory account cannot settle it.",
+      "request": "874293aaff195187eefb1b4b3a7e527c0c11de159a20875c317fd4e6c84f522f",
+      "decision": null
+    },
+    {
+      "option": "plain-copy",
+      "requirement": "matched-setting",
+      "positive": [
+        true
+      ],
+      "negative": [
+        false
+      ],
+      "unknown": [],
+      "reason": "Compare only the setting named in the local replication plan. A mismatch is a mismatch to that plan. It says nothing about a person's ability.",
+      "request": "87a40e22951d2fa5accccf57d5ea35dd62e12ecebeda09301184bd7e1abb85d5",
+      "decision": null
+    },
+    {
+      "option": "plain-copy",
+      "requirement": "comment-encoding",
+      "positive": [
+        "expressible"
+      ],
+      "negative": [
+        "excluded"
+      ],
+      "unknown": [
+        "unresolved"
+      ],
+      "reason": "An explicit profile exclusion defeats the chosen representation. Missing coverage leaves the encoding open. Expressibility alone cannot establish preservation by an importer.",
+      "request": "e84d642a1aee815d43c9b1cef24e2579b0a5ae8f0875c29b811df01ab57e770d",
+      "decision": null
+    },
+    {
+      "option": "plain-copy",
+      "requirement": "standard-window",
+      "positive": [
+        true
+      ],
+      "negative": [
+        false
+      ],
+      "unknown": [],
+      "reason": "Use only the standard channel on the specified calendar day. Missing endpoints cannot establish coverage. Expiry makes no statement about execution or extended maintenance.",
+      "request": "8bad2548c4ec506740d7384ca2f41e1dccde609946bdc0b2814c0dc09212b320",
+      "decision": null
+    },
+    {
+      "option": "supervisor-queue",
+      "requirement": "can-correct",
+      "positive": [
+        "eligible"
+      ],
+      "negative": [
+        "ineligible"
+      ],
+      "unknown": [
+        "conflicting",
+        "inapplicable",
+        "retired",
+        "unknown"
+      ],
+      "reason": "Only established prerequisites allow this method. An explicit unmet prerequisite blocks it. A contradiction or unavailable method leaves eligibility open.",
+      "request": "9e23eb294e91143c670c85d093b9d988a6eb6481fe0d5c780f24dc9c3c82a444",
+      "decision": null
+    },
+    {
+      "option": "supervisor-queue",
+      "requirement": "correction-finished",
+      "positive": [
+        "complete"
+      ],
+      "negative": [
+        "cancelled",
+        "failed"
+      ],
+      "unknown": [
+        "conflicting",
+        "inapplicable",
+        "partial",
+        "retired",
+        "unknown"
+      ],
+      "reason": "Require the correction itself on this attempt. Cancellation and failure defeat this requirement. A partial or contradictory account cannot settle it.",
+      "request": "07a25c9e5c5c8f1b69b64d7e3036122927565b080551ea7c48b9d5fc19761302",
+      "decision": null
+    },
+    {
+      "option": "supervisor-queue",
+      "requirement": "matched-setting",
+      "positive": [
+        true
+      ],
+      "negative": [
+        false
+      ],
+      "unknown": [],
+      "reason": "Compare only the setting named in the local replication plan. A mismatch is a mismatch to that plan. It says nothing about a person's ability.",
+      "request": "76c141dc3610af0100e6ccd3d719eb6ce7f98be308886157989574d589f16dd2",
+      "decision": null
+    },
+    {
+      "option": "supervisor-queue",
+      "requirement": "comment-encoding",
+      "positive": [
+        "expressible"
+      ],
+      "negative": [
+        "excluded"
+      ],
+      "unknown": [
+        "unresolved"
+      ],
+      "reason": "An explicit profile exclusion defeats the chosen representation. Missing coverage leaves the encoding open. Expressibility alone cannot establish preservation by an importer.",
+      "request": "2453bbb3283ea71f2ae3fe7953b5acc364050c6e33cd8fef5483c9a4d1e4db37",
+      "decision": null
+    },
+    {
+      "option": "supervisor-queue",
+      "requirement": "standard-window",
+      "positive": [
+        true
+      ],
+      "negative": [
+        false
+      ],
+      "unknown": [],
+      "reason": "Use only the standard channel on the specified calendar day. Missing endpoints cannot establish coverage. Expiry makes no statement about execution or extended maintenance.",
+      "request": "b8b773c663fe6795cc54a8b18ad7ce81b7cabaff1a16a0fc3be7a602e078acb8",
+      "decision": null
+    },
+    {
+      "option": "dual-log",
+      "requirement": "can-correct",
+      "positive": [
+        "eligible"
+      ],
+      "negative": [
+        "ineligible"
+      ],
+      "unknown": [
+        "conflicting",
+        "inapplicable",
+        "retired",
+        "unknown"
+      ],
+      "reason": "Only established prerequisites allow this method. An explicit unmet prerequisite blocks it. A contradiction or unavailable method leaves eligibility open.",
+      "request": "71ec5d1b96cc2f02aad2d62d5d3f8f88c4d321303dd5c676742ddd16d1423c69",
+      "decision": null
+    },
+    {
+      "option": "dual-log",
+      "requirement": "correction-finished",
+      "positive": [
+        "complete"
+      ],
+      "negative": [
+        "cancelled",
+        "failed"
+      ],
+      "unknown": [
+        "conflicting",
+        "inapplicable",
+        "partial",
+        "retired",
+        "unknown"
+      ],
+      "reason": "Require the correction itself on this attempt. Cancellation and failure defeat this requirement. A partial or contradictory account cannot settle it.",
+      "request": "e0ed43a1edd6322486f8b9a89fb0aecf26df10b59f14d41b4eca54b05be363fc",
+      "decision": null
+    },
+    {
+      "option": "dual-log",
+      "requirement": "matched-setting",
+      "positive": [
+        true
+      ],
+      "negative": [
+        false
+      ],
+      "unknown": [],
+      "reason": "Compare only the setting named in the local replication plan. A mismatch is a mismatch to that plan. It says nothing about a person's ability.",
+      "request": "121c65da9d008b4abaee454664297154fd613bcaca0fb13db11b4da7f6d7f03c",
+      "decision": null
+    },
+    {
+      "option": "dual-log",
+      "requirement": "comment-encoding",
+      "positive": [
+        "expressible"
+      ],
+      "negative": [
+        "excluded"
+      ],
+      "unknown": [
+        "unresolved"
+      ],
+      "reason": "An explicit profile exclusion defeats the chosen representation. Missing coverage leaves the encoding open. Expressibility alone cannot establish preservation by an importer.",
+      "request": "c596377f18f95666f15d0ff48b79da3a2ce8b61706b561236579c2b9a1f59c92",
+      "decision": null
+    },
+    {
+      "option": "dual-log",
+      "requirement": "standard-window",
+      "positive": [
+        true
+      ],
+      "negative": [
+        false
+      ],
+      "unknown": [],
+      "reason": "Use only the standard channel on the specified calendar day. Missing endpoints cannot establish coverage. Expiry makes no statement about execution or extended maintenance.",
+      "request": "24184da0955e8a63d9f6e25414be53d9528430fe7d59c9c0116a927261aafec1",
+      "decision": null
+    },
+    {
+      "option": "cancelled-retry",
+      "requirement": "can-correct",
+      "positive": [
+        "eligible"
+      ],
+      "negative": [
+        "ineligible"
+      ],
+      "unknown": [
+        "conflicting",
+        "inapplicable",
+        "retired",
+        "unknown"
+      ],
+      "reason": "Only established prerequisites allow this method. An explicit unmet prerequisite blocks it. A contradiction or unavailable method leaves eligibility open.",
+      "request": "a541e48627ebb3e9571abf2b597ac2821ec2e062b49e81de9b8678f866997134",
+      "decision": null
+    },
+    {
+      "option": "cancelled-retry",
+      "requirement": "correction-finished",
+      "positive": [
+        "complete"
+      ],
+      "negative": [
+        "cancelled",
+        "failed"
+      ],
+      "unknown": [
+        "conflicting",
+        "inapplicable",
+        "partial",
+        "retired",
+        "unknown"
+      ],
+      "reason": "Require the correction itself on this attempt. Cancellation and failure defeat this requirement. A partial or contradictory account cannot settle it.",
+      "request": "108c028836cb53364605e7af3a59fb2414e0472cbe8274cd2bf0199a6fc57363",
+      "decision": null
+    },
+    {
+      "option": "cancelled-retry",
+      "requirement": "matched-setting",
+      "positive": [
+        true
+      ],
+      "negative": [
+        false
+      ],
+      "unknown": [],
+      "reason": "Compare only the setting named in the local replication plan. A mismatch is a mismatch to that plan. It says nothing about a person's ability.",
+      "request": "87a40e22951d2fa5accccf57d5ea35dd62e12ecebeda09301184bd7e1abb85d5",
+      "decision": null
+    },
+    {
+      "option": "cancelled-retry",
+      "requirement": "comment-encoding",
+      "positive": [
+        "expressible"
+      ],
+      "negative": [
+        "excluded"
+      ],
+      "unknown": [
+        "unresolved"
+      ],
+      "reason": "An explicit profile exclusion defeats the chosen representation. Missing coverage leaves the encoding open. Expressibility alone cannot establish preservation by an importer.",
+      "request": "c596377f18f95666f15d0ff48b79da3a2ce8b61706b561236579c2b9a1f59c92",
+      "decision": null
+    },
+    {
+      "option": "cancelled-retry",
+      "requirement": "standard-window",
+      "positive": [
+        true
+      ],
+      "negative": [
+        false
+      ],
+      "unknown": [],
+      "reason": "Use only the standard channel on the specified calendar day. Missing endpoints cannot establish coverage. Expiry makes no statement about execution or extended maintenance.",
+      "request": "24184da0955e8a63d9f6e25414be53d9528430fe7d59c9c0116a927261aafec1",
+      "decision": null
+    }
+  ]
+}

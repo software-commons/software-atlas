@@ -1,0 +1,30 @@
+{
+  "task": {
+    "domain": "task",
+    "repo": "task-index",
+    "relative_path": "knowledge",
+    "digest": "37ba0116aaee665b7edef568686271b5404338b0d6cb65af06b1ce2208909723",
+    "commit": "dafb19d4c3450e76071736f49c1243d264c216d1"
+  },
+  "context": {
+    "domain": "context",
+    "repo": "context-index",
+    "relative_path": "knowledge",
+    "digest": "16f69f41b0ebc31e0f645f8da37d977f77733cc0bed533a8ec24fd6041d568fb",
+    "commit": "0d03af74b5dcc5fa218da6e5bf87af333e57ed67"
+  },
+  "format": {
+    "domain": "format",
+    "repo": "format-index",
+    "relative_path": "knowledge",
+    "digest": "7a5d33880ce68094fbc9c4a8c050c51efc00d056048b3a799b8a0320ee989c10",
+    "commit": "ca487d1100f11fe636e59126df61c0aa7d36a439"
+  },
+  "platform": {
+    "domain": "platform",
+    "repo": "platform-index",
+    "relative_path": "knowledge",
+    "digest": "baaae293787adb18bc23ef28e65b7c69790e28d959d72d873719c0489f090ab1",
+    "commit": "ef4621db10717b950175acc1bc6e02d092ba0120"
+  }
+}
