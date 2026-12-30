@@ -1,0 +1,86 @@
+{
+  "at": "2026-12-30T00:00:00Z",
+  "roots": ["integration-index"],
+  "scopes": {
+    "integration-index": {
+      "output": "endpoint link",
+      "conditions": {
+        "failure-index": true,
+        "format-index": true,
+        "platform-index": true,
+        "protocol-index": false,
+        "runtime-index": true,
+        "software-interface-index": true
+      },
+      "inputs": {}
+    },
+    "software-index": {
+      "output": "product support declaration",
+      "conditions": {
+        "language-index": false,
+        "license-index": false,
+        "software-design-index": false
+      },
+      "inputs": {}
+    },
+    "runtime-index": {
+      "output": "execution target",
+      "conditions": {
+        "computer-architecture-index": false,
+        "computing-concept-index": false,
+        "specification-index": false
+      },
+      "inputs": {}
+    },
+    "software-interface-index": {
+      "output": "entry point, signature, effect",
+      "conditions": {
+        "capability-index": true,
+        "language-index": false,
+        "protocol-index": false,
+        "software-index": true
+      },
+      "inputs": {}
+    },
+    "capability-index": {
+      "output": "operation definition",
+      "conditions": {
+        "computing-concept-index": false,
+        "measurement-index": false
+      },
+      "inputs": {}
+    },
+    "language-index": {
+      "output": "edition profile",
+      "conditions": {
+        "computing-concept-index": false,
+        "measurement-index": false,
+        "specification-index": false
+      },
+      "inputs": {}
+    },
+    "platform-index": {
+      "output": "environment profile",
+      "conditions": {
+        "specification-index": false
+      },
+      "inputs": {}
+    },
+    "format-index": {
+      "output": "encoding profile",
+      "conditions": {
+        "data-model-index": true,
+        "specification-index": false
+      },
+      "inputs": {}
+    },
+    "failure-index": {
+      "output": "failure mode",
+      "conditions": {
+        "capability-index": true,
+        "computing-concept-index": false
+      },
+      "inputs": {}
+    }
+  }
+}

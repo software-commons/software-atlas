@@ -153,3 +153,12 @@ Engine instance. Pass `mapping=MappingPlan(raw)` for inspection or
 mapping bytes, original releases, the host's approval inventory,
 reader version and reports for replay. This development build supplies no
 approved real-world mappings, endorsement, publication or independent decision.
+
+## Rehearse a lost receipt
+
+The optional [transfer exercise](tools/transfer/README.md) uses the two
+private review kits. Replay a synthetic invoice through a temporary SQLite
+ledger. Compare a lost reply, rollback, reversed direction, a withdrawn
+premise and a connector that strips leading zeros. The exercise tracks the
+activated dependencies and shows how the selection and hypothetical
+development comparisons change when a handoff becomes uncertain.
