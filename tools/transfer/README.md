@@ -7,19 +7,19 @@ are involved. Both endpoints, product descriptions and calendars are invented.
 
 ## Run the exercise
 
-Use Python 3.11 or later with SQLite, Atlas 0.1.0.dev2 and Commons Engine
-1.2.0 installed from the private Atlas review kit. The standard Atlas wheel
-runs without this exercise. In the extracted Atlas folder with your virtual
-environment active, place the intact companion `index-examples.zip` one
-directory above it. Run the following commands.
+Use Python 3.11 or later with SQLite. Install Atlas 0.1.0.dev3 and Commons
+Engine 1.2.0 as described in the [guide](../../GUIDE.md). Keep the two
+intact private archives one directory above the source checkout. Run these
+commands from the checkout with your virtual environment active.
 
 ```sh
-python -I -B tools/transfer/replay.py . ../index-examples.zip --check
-python -I -B tools/transfer/verify.py . ../index-examples.zip
+python -I -B tools/transfer/replay.py ../atlas-offline.zip ../index-examples.zip --check
+python -I -B tools/transfer/verify.py ../atlas-offline.zip ../index-examples.zip
 ```
 
-From the source checkout, replace the dot with the path of the matching
-`atlas-offline.zip`. The first command prints the transfer and selection
+For historical replay of 0.1.0.dev2, use the matching scripts, wheels
+and instructions inside the original private kit in a separate environment.
+The first command above prints the transfer and selection
 outcomes. Add `--json` for canonical JSON containing the dependency paths,
 request mappings, fixture results, test controls and both comparisons.
 The second command also checks partial writes, competing submissions, altered

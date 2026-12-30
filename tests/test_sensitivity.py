@@ -142,6 +142,69 @@ class VolumeTests(unittest.TestCase):
                         option("project", "proposal", 1, 0, 0, rating=10), weight=MAX, volume=1)
         self.assertEqual(trial(data)["baseline"][0]["overflow"], ["project"])
 
+    def test_adjusted_savings_must_fit_in_both_directions(self):
+        for sign in (1, -1):
+            with self.subTest(sign=sign):
+                data = scenario(option("base", "current", MAX if sign > 0 else 0, 0, MAX,
+                                       rating=int(sign < 0)),
+                                option("project", "proposal", MAX if sign < 0 else 0, 0, MAX,
+                                       rating=int(sign > 0)))
+                result = evaluate(data)["trials"]["test"]
+                delta = result["hypotheticalComparisons"]["project"]["base"]
+                self.assertEqual(delta["preferenceAdjustedSavings"], sign * MAX)
+                for credit in (1, 2):
+                    data["trials"][0]["weights"]["ease"] = credit
+                    with self.assertRaises(DataError):
+                        evaluate(data)
+
+    def test_adjusted_overflow_follows_the_leaders_and_blocks_all_proposals(self):
+        # At v=2 the tied leaders cost MAX-2 each. A credit of 2 on a free
+        # proposal reaches MAX exactly. At v=3 the difference exceeds MAX.
+        data = scenario(option("A", "current", MAX-4, 1, 4),
+                        option("B", "product", MAX-4, 1, 4),
+                        option("C", "product", MAX, 0, 7),
+                        option("P", "proposal", 0, 0, 5, rating=1),
+                        option("Q", "proposal", MAX, 0, 7), weight=2)
+        out = trial(data)
+        self.assertEqual(at(out["baseline"], 2)["leaders"], ["A", "B"])
+        self.assertEqual(at(out["baseline"], 3)["overflow"], ["A", "B", "P"])
+        self.assertEqual(at(out["baseline"], 4)["overflow"], ["A", "B", "C", "P"])
+        self.assertEqual(at(out["baseline"], 5)["overflow"], ["C", "P"])
+        self.assertEqual(at(out["baseline"], 6)["leaders"], ["C"])
+        for name in ("P", "Q"):
+            for volume in (3, 4, 5):
+                row = at(out["proposals"][name]["intervals"], volume)
+                self.assertEqual(row["status"], "out-of-range")
+                self.assertEqual(row["comparisons"], {})
+                data["trials"][0]["volume"] = volume
+                with self.assertRaises(DataError):
+                    evaluate(data)
+        self.assertEqual(at(out["proposals"]["Q"]["intervals"], 6)["status"], "estimate")
+        self.assertEqual(out["proposals"]["Q"]["reversals"], [])
+        self.assertEqual(out["proposals"]["P"]["breakEven"]["netSavings"]["allLeaders"],
+                         [dict(minimum=0, maximum=2)])
+
+    def test_adjusted_savings_can_reenter_range_before_capacity(self):
+        for sign in (1, -1):
+            with self.subTest(sign=sign):
+                # The two cost lines differ by ±(MAX + 7 - 3v).
+                data = scenario(option("base", "current", MAX if sign > 0 else 0,
+                                       0 if sign > 0 else 3, 8, rating=int(sign < 0)),
+                                option("P", "proposal", MAX if sign < 0 else 0,
+                                       0 if sign < 0 else 3, 8, rating=int(sign > 0)),
+                                weight=7, volume=3)
+                out = trial(data)
+                self.assertEqual(out["baseline"][0],
+                                 dict(minimum=0, maximum=2, selection="out-of-range",
+                                      leaders=[], overflow=["P", "base"]))
+                row = at(out["proposals"]["P"]["intervals"], 3)
+                self.assertEqual(row["minimum"], 3)
+                self.assertEqual(row["comparisons"]["base"]["preferenceAdjustedSavings"]["atMinimum"],
+                                 sign * (MAX-2))
+                data["trials"][0]["volume"] = 2
+                with self.assertRaises(DataError):
+                    evaluate(data)
+
     def test_input_and_output_are_detached(self):
         data = scenario(option("base", "current", 5, 0, 5))
         report = evaluate(data)

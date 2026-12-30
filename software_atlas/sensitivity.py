@@ -1,8 +1,8 @@
 """Conditional volume sensitivity for an unchanged Atlas evaluation."""
 from dataclasses import dataclass
 
+from .model import MAXIMUM as _MAXIMUM, integer
 
-_MAXIMUM = 9_007_199_254_740_991
 _METRICS = ("netSavings", "preferenceAdjustedSavings")
 
 
@@ -60,15 +60,45 @@ def _spans(starts):
         yield start, stop - 1
 
 
+def _comparison_spans(low, high, base, proposals):
+    """Split at the inclusive signed limits on preference-adjusted savings."""
+    starts = {low, high + 1}
+    affected = {}
+    for name, (line, capacity) in proposals.items():
+        end = min(high, capacity)
+        if end < low:
+            continue
+        offset = base.ranked(0) - line.ranked(0)
+        slope = base.slope - line.slope
+        # The signed range is symmetric. Orient the difference upwards so
+        # the first valid and first excessive volumes use the same formulas.
+        if slope < 0:
+            offset, slope = -offset, -slope
+        if offset + slope * low >= -_MAXIMUM and offset + slope * end <= _MAXIMUM:
+            continue
+        affected[name] = (offset, slope, end)
+        starts.add(end + 1)
+        if slope:
+            first = -((_MAXIMUM + offset) // slope)
+            stop = (_MAXIMUM - offset) // slope + 1
+            starts.update(v for v in (first, stop) if low < v <= end)
+    for left, right in _spans(starts):
+        invalid = [name for name, (offset, slope, end) in affected.items()
+                   if left <= end and abs(offset + slope * left) > _MAXIMUM]
+        yield left, right, invalid
+
+
 def _baseline(conditions, lines):
     # Capacities and invalid amount regions partition the axis into fixed sets.
     starts = {0, _MAXIMUM + 1}
-    existing = {}
+    existing, proposals = {}, {}
     for name, line in lines.items():
         data = conditions[name]
         if data["kind"] != "proposal":
             existing[name] = line
             starts.add(data["capacity"] + 1)
+        else:
+            proposals[name] = (line, data["capacity"])
         if data["overflowFrom"] is not None:
             starts.update((data["overflowFrom"], data["capacity"] + 1))
 
@@ -96,18 +126,25 @@ def _baseline(conditions, lines):
                         gap = scores[name] - best
                         advance = max(1, (gap + gain - 1) // gain)
                         stop = min(stop, low + advance)
-            if intervals and intervals[-1]["leaders"] == leaders and intervals[-1]["overflow"] == overflow:
-                intervals[-1]["maximum"] = stop - 1
-            else:
-                intervals.append(dict(minimum=low, maximum=stop - 1, selection=selection,
-                                      leaders=leaders, overflow=overflow))
+            # All tied leaders have the same ranked cost throughout this span.
+            segments = (_comparison_spans(low, stop - 1, active[leaders[0]], proposals)
+                        if leaders and proposals else [(low, stop - 1, [])])
+            for left, right, invalid in segments:
+                reasons = sorted(leaders + invalid) if invalid else overflow
+                visible = [] if invalid else leaders
+                if intervals and intervals[-1]["leaders"] == visible and intervals[-1]["overflow"] == reasons:
+                    intervals[-1]["maximum"] = right
+                else:
+                    intervals.append(dict(minimum=left, maximum=right,
+                                          selection="out-of-range" if reasons else selection,
+                                          leaders=visible, overflow=reasons))
             low = stop
     return intervals
 
 
 def _savings(intercept, slope, low, high):
-    left = intercept + slope * low
-    right = intercept + slope * high
+    left = integer(intercept + slope * low, -_MAXIMUM)
+    right = integer(intercept + slope * high, -_MAXIMUM)
     sign = "positive" if left > 0 else "negative" if left < 0 else "zero"
     return dict(atMinimum=left, atMaximum=right, sign=sign)
 

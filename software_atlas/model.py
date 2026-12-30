@@ -14,6 +14,7 @@ DOMAINS = BASE | set(("algorithm cognition-and-affect computer-architecture comp
                       "platform protocol runtime software-design software-interface specification").split())
 KINDS = {"current", "simpler", "product", "combination", "adoption", "proposal"}
 MISSING = {"absent", "incompatible", "disputed", "stale", "withdrawn", "unknown"}
+MAXIMUM = 9_007_199_254_740_991
 
 
 def require(ok, message):
@@ -31,7 +32,7 @@ def text(value):
 
 
 def integer(value, minimum=0):
-    require(type(value) is int and minimum <= value <= 9_007_199_254_740_991, "Integer outside range")
+    require(type(value) is int and minimum <= value <= MAXIMUM, "Integer outside range")
     return value
 
 
@@ -190,9 +191,12 @@ def improvement(candidate, baseline, proposal, incumbent, horizon):
         volume = {"maximum": intercept // -slope} if intercept >= 0 else {"never": True}
     else:
         volume = {"all": True} if intercept >= 0 else {"never": True}
+    # Credits can make a ranking cost negative, so two valid costs can
+    # differ by more than the largest portable amount.
+    adjusted = integer(incumbent["adjustedCost"] - proposal["adjustedCost"], -MAXIMUM)
     return {"monthlySavings": monthly, "extraTransition": extra,
             "netSavings": incumbent["total"] - proposal["total"],
-            "preferenceAdjustedSavings": incumbent["adjustedCost"] - proposal["adjustedCost"],
+            "preferenceAdjustedSavings": adjusted,
             "sustainedPaybackMonths": None if monthly < 0 or (monthly == 0 and extra > 0)
             else 0 if extra <= 0 else (extra + monthly - 1) // monthly,
             "costBreakEvenVolume": volume,

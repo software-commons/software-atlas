@@ -31,6 +31,7 @@ jobs:
           python -m pip install setuptools==80.9.0 wheel==0.45.1
           python -m pip install --no-index --no-build-isolation ./engine ./atlas
           python -I -B -m unittest discover -s atlas/tests -v
+          python -I -B -m unittest discover -s atlas/tools/transfer -p test_transaction.py -v
           software-atlas atlas/examples/invoices.json
           software-atlas atlas/examples/improvement.json --format json
           software-atlas atlas/examples/archive.json --format csv

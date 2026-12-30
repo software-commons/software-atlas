@@ -7,6 +7,7 @@ from that exact commit in a sibling directory. In a fresh environment run
 ```sh
 python -m pip install --no-index --no-build-isolation ../commons-engine .
 python -m unittest discover -s tests -v
+python -I -B -m unittest discover -s tools/transfer -p test_transaction.py -v
 software-atlas examples/invoices.json
 software-atlas examples/improvement.json --format json --output evaluation.json
 software-atlas examples/improvement.json --format html --output comparison.html
@@ -54,6 +55,11 @@ ranking cost. Raw expenses remain visible. Zero weights compare costs alone.
 The minimum among eligible existing alternatives wins conditionally, retaining
 all ties. No eligible alternative yields abstention. Results say nothing about
 choices omitted from the scenario.
+
+Atlas 0.1.0.dev3 keeps amounts within ±9,007,199,254,740,991 minor units.
+If a trial exceeds the limit, including when comparing two individually
+valid ranking costs, evaluation stops. Sensitivity analysis marks such
+volumes outside the original trial as `out-of-range`.
 
 Development analysis compares every eligible proposal with each tied leader.
 Net savings include transition costs. Sustained payback is the first whole
