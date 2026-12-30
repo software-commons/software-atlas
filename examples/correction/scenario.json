@@ -1,0 +1,673 @@
+{
+  "format": "atlas/1",
+  "id": "local-csv-correction",
+  "date": "2026-12-29",
+  "scope": "simulation",
+  "currency": "USD",
+  "horizon": 6,
+  "unit": "flagged row",
+  "requirements": [
+    {
+      "id": "editable-staging",
+      "domain": "capability",
+      "question": "Can a reviewer edit one imported value in a separate staging copy?"
+    },
+    {
+      "id": "matched-setting",
+      "domain": "context",
+      "question": "Does the declared exercise setting match the reference laboratory setting?"
+    },
+    {
+      "id": "same-clock",
+      "domain": "measurement",
+      "question": "Is elapsed time counted from opening the flagged row through the final disposition, including waits?"
+    },
+    {
+      "id": "recorded-trial",
+      "domain": "observation",
+      "question": "Is one elapsed time for this attempt available without unresolved log disagreement?"
+    },
+    {
+      "id": "offline-tool",
+      "domain": "software",
+      "question": "Is the selected local edition installed with network access disabled?"
+    },
+    {
+      "id": "can-correct",
+      "domain": "task",
+      "question": "Are both prerequisites established for this specific correction attempt?"
+    },
+    {
+      "id": "correction-finished",
+      "domain": "task",
+      "question": "Does this attempt establish a completed correction without cancellation?"
+    },
+    {
+      "id": "retain-original",
+      "domain": "workflow",
+      "question": "Does the workflow keep the original row and the proposed edit for a second review?"
+    },
+    {
+      "id": "burst",
+      "domain": "workload",
+      "question": "Can this route accept a burst of twelve flagged rows in ten minutes?"
+    },
+    {
+      "id": "comment-encoding",
+      "domain": "format",
+      "question": "Does the selected CSV profile support the proposed way of encoding a comma inside one comment field?"
+    },
+    {
+      "id": "standard-window",
+      "domain": "platform",
+      "question": "Is this exact host release inside its standard support window on the exercise date?"
+    }
+  ],
+  "alternatives": [
+    {
+      "id": "desk-review",
+      "kind": "current",
+      "checks": {
+        "editable-staging": {
+          "state": "assumption",
+          "value": true,
+          "source": "The exercise grants the reviewer an editable scratch copy before disposition."
+        },
+        "matched-setting": {
+          "state": "index",
+          "package": "context",
+          "dataset": "context-index",
+          "edition": "1.0.0",
+          "digest": "16f69f41b0ebc31e0f645f8da37d977f77733cc0bed533a8ec24fd6041d568fb",
+          "operation": "setting",
+          "inputs": {
+            "id": "4edd562a32c24cba925e82b0e08b2bf0",
+            "setting": "laboratory"
+          }
+        },
+        "same-clock": {
+          "state": "assumption",
+          "value": true,
+          "source": "The synthetic timing protocol includes all waits between opening the flagged row and final disposition."
+        },
+        "recorded-trial": {
+          "state": "assumption",
+          "value": true,
+          "source": "The invented attempt log records 82 elapsed seconds through disposition. A duration alone cannot prove success."
+        },
+        "offline-tool": {
+          "state": "assumption",
+          "value": true,
+          "source": "The exercise supplies a local installation operating without network access."
+        },
+        "can-correct": {
+          "state": "index",
+          "package": "task",
+          "dataset": "task-index",
+          "edition": "1.0.2",
+          "digest": "37ba0116aaee665b7edef568686271b5404338b0d6cb65af06b1ce2208909723",
+          "operation": "eligible",
+          "inputs": {
+            "id": "7a2a2060cf854fc6801c73cf2fcdf19f",
+            "proved": [
+              "error located",
+              "correct value known",
+              "error identified",
+              "value corrected"
+            ],
+            "failed": []
+          }
+        },
+        "correction-finished": {
+          "state": "index",
+          "package": "task",
+          "dataset": "task-index",
+          "edition": "1.0.2",
+          "digest": "37ba0116aaee665b7edef568686271b5404338b0d6cb65af06b1ce2208909723",
+          "operation": "assess",
+          "inputs": {
+            "id": "7a2a2060cf854fc6801c73cf2fcdf19f",
+            "proved": [
+              "error located",
+              "correct value known",
+              "error identified",
+              "value corrected"
+            ],
+            "failed": [],
+            "cancelled": false
+          }
+        },
+        "retain-original": {
+          "state": "assumption",
+          "value": true,
+          "source": "The mock workflow retains the unedited source row and its review history."
+        },
+        "burst": {
+          "state": "assumption",
+          "value": true,
+          "source": "The synthetic intake limit is 15 rows per ten minutes."
+        },
+        "comment-encoding": {
+          "state": "index",
+          "package": "format",
+          "dataset": "format-index",
+          "edition": "1.0.0",
+          "digest": "7a5d33880ce68094fbc9c4a8c050c51efc00d056048b3a799b8a0320ee989c10",
+          "operation": "express",
+          "inputs": {
+            "id": "f806984f95efb47209e5a499fe5b2986b",
+            "distinction": "quoted-comma"
+          }
+        },
+        "standard-window": {
+          "state": "index",
+          "package": "platform",
+          "dataset": "platform-index",
+          "edition": "1.1.0",
+          "digest": "baaae293787adb18bc23ef28e65b7c69790e28d959d72d873719c0489f090ab1",
+          "operation": "available",
+          "inputs": {
+            "id": "p018f",
+            "day": 20261229
+          }
+        }
+      },
+      "fixed": 7800,
+      "perUnit": 35,
+      "transition": 0,
+      "capacity": 360,
+      "ratings": {
+        "ease": 6
+      },
+      "source": "Synthetic planning sheet for desk-review. All costs, monthly capacities, intake limits and ease ratings are invented."
+    },
+    {
+      "id": "plain-copy",
+      "kind": "simpler",
+      "checks": {
+        "editable-staging": {
+          "state": "assumption",
+          "value": true,
+          "source": "The exercise grants the reviewer an editable scratch copy before disposition."
+        },
+        "matched-setting": {
+          "state": "index",
+          "package": "context",
+          "dataset": "context-index",
+          "edition": "1.0.0",
+          "digest": "16f69f41b0ebc31e0f645f8da37d977f77733cc0bed533a8ec24fd6041d568fb",
+          "operation": "setting",
+          "inputs": {
+            "id": "4edd562a32c24cba925e82b0e08b2bf0",
+            "setting": "laboratory"
+          }
+        },
+        "same-clock": {
+          "state": "assumption",
+          "value": true,
+          "source": "The synthetic timing protocol includes all waits between opening the flagged row and final disposition."
+        },
+        "recorded-trial": {
+          "state": "assumption",
+          "value": true,
+          "source": "The invented attempt log records 34 elapsed seconds through disposition. A duration alone cannot prove success."
+        },
+        "offline-tool": {
+          "state": "assumption",
+          "value": true,
+          "source": "The exercise supplies a local installation operating without network access."
+        },
+        "can-correct": {
+          "state": "index",
+          "package": "task",
+          "dataset": "task-index",
+          "edition": "1.0.2",
+          "digest": "37ba0116aaee665b7edef568686271b5404338b0d6cb65af06b1ce2208909723",
+          "operation": "eligible",
+          "inputs": {
+            "id": "7a2a2060cf854fc6801c73cf2fcdf19f",
+            "proved": [
+              "error located",
+              "error identified"
+            ],
+            "failed": [
+              "correct value known",
+              "value corrected"
+            ]
+          }
+        },
+        "correction-finished": {
+          "state": "index",
+          "package": "task",
+          "dataset": "task-index",
+          "edition": "1.0.2",
+          "digest": "37ba0116aaee665b7edef568686271b5404338b0d6cb65af06b1ce2208909723",
+          "operation": "assess",
+          "inputs": {
+            "id": "7a2a2060cf854fc6801c73cf2fcdf19f",
+            "proved": [
+              "error located",
+              "error identified"
+            ],
+            "failed": [
+              "correct value known",
+              "value corrected"
+            ],
+            "cancelled": false
+          }
+        },
+        "retain-original": {
+          "state": "assumption",
+          "value": false,
+          "source": "The shortcut overwrites the original row at disposition."
+        },
+        "burst": {
+          "state": "assumption",
+          "value": true,
+          "source": "The synthetic intake limit is 15 rows per ten minutes."
+        },
+        "comment-encoding": {
+          "state": "index",
+          "package": "format",
+          "dataset": "format-index",
+          "edition": "1.0.0",
+          "digest": "7a5d33880ce68094fbc9c4a8c050c51efc00d056048b3a799b8a0320ee989c10",
+          "operation": "express",
+          "inputs": {
+            "id": "f806984f95efb47209e5a499fe5b2986b",
+            "distinction": "unquoted-comma-inside-field"
+          }
+        },
+        "standard-window": {
+          "state": "index",
+          "package": "platform",
+          "dataset": "platform-index",
+          "edition": "1.1.0",
+          "digest": "baaae293787adb18bc23ef28e65b7c69790e28d959d72d873719c0489f090ab1",
+          "operation": "available",
+          "inputs": {
+            "id": "pab32",
+            "day": 20261229
+          }
+        }
+      },
+      "fixed": 2800,
+      "perUnit": 12,
+      "transition": 1500,
+      "capacity": 500,
+      "ratings": {
+        "ease": 8
+      },
+      "source": "Synthetic planning sheet for plain-copy. All costs, monthly capacities, intake limits and ease ratings are invented."
+    },
+    {
+      "id": "supervisor-queue",
+      "kind": "adoption",
+      "checks": {
+        "editable-staging": {
+          "state": "assumption",
+          "value": true,
+          "source": "The exercise grants the reviewer an editable scratch copy before disposition."
+        },
+        "matched-setting": {
+          "state": "index",
+          "package": "context",
+          "dataset": "context-index",
+          "edition": "1.0.0",
+          "digest": "16f69f41b0ebc31e0f645f8da37d977f77733cc0bed533a8ec24fd6041d568fb",
+          "operation": "setting",
+          "inputs": {
+            "id": "4edd562a32c24cba925e82b0e08b2bf0",
+            "setting": "unreported"
+          }
+        },
+        "same-clock": {
+          "state": "assumption",
+          "value": true,
+          "source": "The synthetic timing protocol includes all waits between opening the flagged row and final disposition."
+        },
+        "recorded-trial": {
+          "state": "absent",
+          "value": null,
+          "source": "The synthetic handoff log records no end time."
+        },
+        "offline-tool": {
+          "state": "assumption",
+          "value": true,
+          "source": "The exercise supplies a local installation operating without network access."
+        },
+        "can-correct": {
+          "state": "index",
+          "package": "task",
+          "dataset": "task-index",
+          "edition": "1.0.2",
+          "digest": "37ba0116aaee665b7edef568686271b5404338b0d6cb65af06b1ce2208909723",
+          "operation": "eligible",
+          "inputs": {
+            "id": "7a2a2060cf854fc6801c73cf2fcdf19f",
+            "proved": [
+              "error located",
+              "error identified",
+              "error reported to supervisor"
+            ],
+            "failed": []
+          }
+        },
+        "correction-finished": {
+          "state": "index",
+          "package": "task",
+          "dataset": "task-index",
+          "edition": "1.0.2",
+          "digest": "37ba0116aaee665b7edef568686271b5404338b0d6cb65af06b1ce2208909723",
+          "operation": "assess",
+          "inputs": {
+            "id": "7a2a2060cf854fc6801c73cf2fcdf19f",
+            "proved": [
+              "error located",
+              "error identified",
+              "error reported to supervisor"
+            ],
+            "failed": [],
+            "cancelled": false
+          }
+        },
+        "retain-original": {
+          "state": "assumption",
+          "value": true,
+          "source": "The mock workflow retains the unedited source row and its review history."
+        },
+        "burst": {
+          "state": "assumption",
+          "value": true,
+          "source": "The synthetic intake limit is 15 rows per ten minutes."
+        },
+        "comment-encoding": {
+          "state": "index",
+          "package": "format",
+          "dataset": "format-index",
+          "edition": "1.0.0",
+          "digest": "7a5d33880ce68094fbc9c4a8c050c51efc00d056048b3a799b8a0320ee989c10",
+          "operation": "express",
+          "inputs": {
+            "id": "f806984f95efb47209e5a499fe5b2986b",
+            "distinction": "backslash-escaped-comma"
+          }
+        },
+        "standard-window": {
+          "state": "index",
+          "package": "platform",
+          "dataset": "platform-index",
+          "edition": "1.1.0",
+          "digest": "baaae293787adb18bc23ef28e65b7c69790e28d959d72d873719c0489f090ab1",
+          "operation": "available",
+          "inputs": {
+            "id": "p11cd",
+            "day": 20261229
+          }
+        }
+      },
+      "fixed": 6100,
+      "perUnit": 21,
+      "transition": 2400,
+      "capacity": 420,
+      "ratings": {
+        "ease": 7
+      },
+      "source": "Synthetic planning sheet for supervisor-queue. All costs, monthly capacities, intake limits and ease ratings are invented."
+    },
+    {
+      "id": "dual-log",
+      "kind": "product",
+      "checks": {
+        "editable-staging": {
+          "state": "assumption",
+          "value": true,
+          "source": "The exercise grants the reviewer an editable scratch copy before disposition."
+        },
+        "matched-setting": {
+          "state": "index",
+          "package": "context",
+          "dataset": "context-index",
+          "edition": "1.0.0",
+          "digest": "16f69f41b0ebc31e0f645f8da37d977f77733cc0bed533a8ec24fd6041d568fb",
+          "operation": "setting",
+          "inputs": {
+            "id": "4edd562a32c24cba925e82b0e08b2bf0",
+            "setting": "field"
+          }
+        },
+        "same-clock": {
+          "state": "assumption",
+          "value": true,
+          "source": "The synthetic timing protocol includes all waits between opening the flagged row and final disposition."
+        },
+        "recorded-trial": {
+          "state": "disputed",
+          "value": null,
+          "source": "Two synthetic logs disagree about the terminal event and its timestamp."
+        },
+        "offline-tool": {
+          "state": "assumption",
+          "value": true,
+          "source": "The exercise supplies a local installation operating without network access."
+        },
+        "can-correct": {
+          "state": "index",
+          "package": "task",
+          "dataset": "task-index",
+          "edition": "1.0.2",
+          "digest": "37ba0116aaee665b7edef568686271b5404338b0d6cb65af06b1ce2208909723",
+          "operation": "eligible",
+          "inputs": {
+            "id": "7a2a2060cf854fc6801c73cf2fcdf19f",
+            "proved": [
+              "error located",
+              "correct value known",
+              "error identified",
+              "value corrected"
+            ],
+            "failed": [
+              "correct value known",
+              "value corrected"
+            ]
+          }
+        },
+        "correction-finished": {
+          "state": "index",
+          "package": "task",
+          "dataset": "task-index",
+          "edition": "1.0.2",
+          "digest": "37ba0116aaee665b7edef568686271b5404338b0d6cb65af06b1ce2208909723",
+          "operation": "assess",
+          "inputs": {
+            "id": "7a2a2060cf854fc6801c73cf2fcdf19f",
+            "proved": [
+              "error located",
+              "correct value known",
+              "error identified",
+              "value corrected"
+            ],
+            "failed": [
+              "correct value known",
+              "value corrected"
+            ],
+            "cancelled": true
+          }
+        },
+        "retain-original": {
+          "state": "assumption",
+          "value": true,
+          "source": "The mock workflow retains the unedited source row and its review history."
+        },
+        "burst": {
+          "state": "assumption",
+          "value": true,
+          "source": "The synthetic intake limit is 15 rows per ten minutes."
+        },
+        "comment-encoding": {
+          "state": "index",
+          "package": "format",
+          "dataset": "format-index",
+          "edition": "1.0.0",
+          "digest": "7a5d33880ce68094fbc9c4a8c050c51efc00d056048b3a799b8a0320ee989c10",
+          "operation": "express",
+          "inputs": {
+            "id": "f806984f95efb47209e5a499fe5b2986b",
+            "distinction": "quoted-comma"
+          }
+        },
+        "standard-window": {
+          "state": "index",
+          "package": "platform",
+          "dataset": "platform-index",
+          "edition": "1.1.0",
+          "digest": "baaae293787adb18bc23ef28e65b7c69790e28d959d72d873719c0489f090ab1",
+          "operation": "available",
+          "inputs": {
+            "id": "p018f",
+            "day": 20261229
+          }
+        }
+      },
+      "fixed": 7200,
+      "perUnit": 15,
+      "transition": 18000,
+      "capacity": 550,
+      "ratings": {
+        "ease": 8
+      },
+      "source": "Synthetic planning sheet for dual-log. All costs, monthly capacities, intake limits and ease ratings are invented."
+    },
+    {
+      "id": "cancelled-retry",
+      "kind": "product",
+      "checks": {
+        "editable-staging": {
+          "state": "assumption",
+          "value": true,
+          "source": "The exercise grants the reviewer an editable scratch copy before disposition."
+        },
+        "matched-setting": {
+          "state": "index",
+          "package": "context",
+          "dataset": "context-index",
+          "edition": "1.0.0",
+          "digest": "16f69f41b0ebc31e0f645f8da37d977f77733cc0bed533a8ec24fd6041d568fb",
+          "operation": "setting",
+          "inputs": {
+            "id": "4edd562a32c24cba925e82b0e08b2bf0",
+            "setting": "laboratory"
+          }
+        },
+        "same-clock": {
+          "state": "assumption",
+          "value": true,
+          "source": "The synthetic timing protocol includes all waits between opening the flagged row and final disposition."
+        },
+        "recorded-trial": {
+          "state": "assumption",
+          "value": true,
+          "source": "The invented attempt log records 91 elapsed seconds through disposition. A duration alone cannot prove success."
+        },
+        "offline-tool": {
+          "state": "assumption",
+          "value": true,
+          "source": "The exercise supplies a local installation operating without network access."
+        },
+        "can-correct": {
+          "state": "index",
+          "package": "task",
+          "dataset": "task-index",
+          "edition": "1.0.2",
+          "digest": "37ba0116aaee665b7edef568686271b5404338b0d6cb65af06b1ce2208909723",
+          "operation": "eligible",
+          "inputs": {
+            "id": "7a2a2060cf854fc6801c73cf2fcdf19f",
+            "proved": [
+              "error located",
+              "correct value known",
+              "error identified",
+              "value corrected"
+            ],
+            "failed": []
+          }
+        },
+        "correction-finished": {
+          "state": "index",
+          "package": "task",
+          "dataset": "task-index",
+          "edition": "1.0.2",
+          "digest": "37ba0116aaee665b7edef568686271b5404338b0d6cb65af06b1ce2208909723",
+          "operation": "assess",
+          "inputs": {
+            "id": "7a2a2060cf854fc6801c73cf2fcdf19f",
+            "proved": [
+              "error located",
+              "correct value known",
+              "error identified",
+              "value corrected"
+            ],
+            "failed": [],
+            "cancelled": true
+          }
+        },
+        "retain-original": {
+          "state": "assumption",
+          "value": true,
+          "source": "The mock workflow retains the unedited source row and its review history."
+        },
+        "burst": {
+          "state": "assumption",
+          "value": false,
+          "source": "The synthetic intake limit is 9 rows per ten minutes."
+        },
+        "comment-encoding": {
+          "state": "index",
+          "package": "format",
+          "dataset": "format-index",
+          "edition": "1.0.0",
+          "digest": "7a5d33880ce68094fbc9c4a8c050c51efc00d056048b3a799b8a0320ee989c10",
+          "operation": "express",
+          "inputs": {
+            "id": "f806984f95efb47209e5a499fe5b2986b",
+            "distinction": "quoted-comma"
+          }
+        },
+        "standard-window": {
+          "state": "index",
+          "package": "platform",
+          "dataset": "platform-index",
+          "edition": "1.1.0",
+          "digest": "baaae293787adb18bc23ef28e65b7c69790e28d959d72d873719c0489f090ab1",
+          "operation": "available",
+          "inputs": {
+            "id": "p018f",
+            "day": 20261229
+          }
+        }
+      },
+      "fixed": 5900,
+      "perUnit": 30,
+      "transition": 7000,
+      "capacity": 300,
+      "ratings": {
+        "ease": 5
+      },
+      "source": "Synthetic planning sheet for cancelled-retry. All costs, monthly capacities, intake limits and ease ratings are invented."
+    }
+  ],
+  "trials": [
+    {
+      "id": "routine",
+      "volume": 200,
+      "weights": {}
+    },
+    {
+      "id": "month-end",
+      "volume": 400,
+      "weights": {
+        "ease": 50
+      }
+    }
+  ]
+}

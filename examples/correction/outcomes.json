@@ -1,0 +1,152 @@
+[
+  {
+    "option": "desk-review",
+    "requirement": "can-correct",
+    "status": "unqualified",
+    "value": "eligible"
+  },
+  {
+    "option": "desk-review",
+    "requirement": "correction-finished",
+    "status": "unqualified",
+    "value": "complete"
+  },
+  {
+    "option": "desk-review",
+    "requirement": "matched-setting",
+    "status": "unqualified",
+    "value": true
+  },
+  {
+    "option": "desk-review",
+    "requirement": "comment-encoding",
+    "status": "unqualified",
+    "value": "expressible"
+  },
+  {
+    "option": "desk-review",
+    "requirement": "standard-window",
+    "status": "unqualified",
+    "value": true
+  },
+  {
+    "option": "plain-copy",
+    "requirement": "can-correct",
+    "status": "unqualified",
+    "value": "ineligible"
+  },
+  {
+    "option": "plain-copy",
+    "requirement": "correction-finished",
+    "status": "unqualified",
+    "value": "failed"
+  },
+  {
+    "option": "plain-copy",
+    "requirement": "matched-setting",
+    "status": "unqualified",
+    "value": true
+  },
+  {
+    "option": "plain-copy",
+    "requirement": "comment-encoding",
+    "status": "unqualified",
+    "value": "excluded"
+  },
+  {
+    "option": "plain-copy",
+    "requirement": "standard-window",
+    "status": "unqualified",
+    "value": false
+  },
+  {
+    "option": "supervisor-queue",
+    "requirement": "can-correct",
+    "status": "unqualified",
+    "value": "unknown"
+  },
+  {
+    "option": "supervisor-queue",
+    "requirement": "correction-finished",
+    "status": "unqualified",
+    "value": "partial"
+  },
+  {
+    "option": "supervisor-queue",
+    "requirement": "matched-setting",
+    "status": "unresolved",
+    "value": null
+  },
+  {
+    "option": "supervisor-queue",
+    "requirement": "comment-encoding",
+    "status": "unqualified",
+    "value": "unresolved"
+  },
+  {
+    "option": "supervisor-queue",
+    "requirement": "standard-window",
+    "status": "unresolved",
+    "value": null
+  },
+  {
+    "option": "dual-log",
+    "requirement": "can-correct",
+    "status": "unqualified",
+    "value": "conflicting"
+  },
+  {
+    "option": "dual-log",
+    "requirement": "correction-finished",
+    "status": "unqualified",
+    "value": "conflicting"
+  },
+  {
+    "option": "dual-log",
+    "requirement": "matched-setting",
+    "status": "unqualified",
+    "value": false
+  },
+  {
+    "option": "dual-log",
+    "requirement": "comment-encoding",
+    "status": "unqualified",
+    "value": "expressible"
+  },
+  {
+    "option": "dual-log",
+    "requirement": "standard-window",
+    "status": "unqualified",
+    "value": true
+  },
+  {
+    "option": "cancelled-retry",
+    "requirement": "can-correct",
+    "status": "unqualified",
+    "value": "eligible"
+  },
+  {
+    "option": "cancelled-retry",
+    "requirement": "correction-finished",
+    "status": "unqualified",
+    "value": "cancelled"
+  },
+  {
+    "option": "cancelled-retry",
+    "requirement": "matched-setting",
+    "status": "unqualified",
+    "value": true
+  },
+  {
+    "option": "cancelled-retry",
+    "requirement": "comment-encoding",
+    "status": "unqualified",
+    "value": "expressible"
+  },
+  {
+    "option": "cancelled-retry",
+    "requirement": "standard-window",
+    "status": "unqualified",
+    "value": true
+  }
+]

@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "software-commons-atlas"
+version = "0.1.0.dev3"
+description = "Private scenario comparison using Software Commons knowledge"
+requires-python = ">=3.11"
+dependencies = ["software-commons-engine==1.2.0"]
+
+[project.scripts]
+software-atlas = "software_atlas.__main__:main"
+
+[tool.setuptools]
+packages = ["software_atlas"]

@@ -4,7 +4,9 @@ Software Atlas is a proposed decision-support product for understanding software
 
 ## Development status
 
-Software Atlas is in preparation for development. The capabilities, indexes, analyses and examples described here are intended outcomes, not claims that a working product, qualified dataset or public release exists.
+The [local evaluation client](GUIDE.md) compares alternatives and proposed improvements using explicit scenario inputs. Run three synthetic scenarios offline, inspect the [HTML report](report.md) or calculate [break-even windows](sensitivity.md) as preferences and capacity change the result.
+
+The [CSV correction exercise](examples/correction/README.md) adds 25 requests across four candidate indexes. It explains why both trials withhold a recommendation, even when some readers return positive answers. Governance, independent qualification and approved release mappings remain open.
 
 ## Vision
 
