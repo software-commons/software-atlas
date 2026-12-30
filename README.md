@@ -26,76 +26,7 @@ A developer describes a hypothetical project or improvement, its features and ca
 
 Depending on the question, the analysis should consider functional suitability, technical compatibility, workflow coverage, operational suitability, performance, reliability, maintainability, interoperability, accessibility and licensing. It should also consider acquisition and operating costs, implementation and transition costs, automation potential, addressable populations, unmet demand, competitive differentiation, economic impact and development opportunities. Evidence quality and uncertainty affect every dimension. A missing observation is not a zero or proof of absence.
 
-## Knowledge architecture
-
-The eighteen knowledge indexes retain authority over their own domains. Atlas consumes their independently versioned outputs and owns analytical methods, scenario models and decision explanations. It does not write its conclusions back as canonical index facts. The following planned contributions are subject to the availability and scope of qualified releases:
-
-- [license-index](https://github.com/software-commons/license-index) — Resolve which license text, exception and qualified terms apply to an identified license.
-- [computing-concept-index](https://github.com/software-commons/computing-concept-index) — Give recurring technical concepts precise, reusable meanings.
-- [measurement-index](https://github.com/software-commons/measurement-index) — Make numerical and qualitative comparisons interpretable.
-- [specification-index](https://github.com/software-commons/specification-index) — Identify an authoritative document independently of what it describes.
-- [language-index](https://github.com/software-commons/language-index) — Describe languages, dialects and editions and the conditions under which features hold.
-- [task-index](https://github.com/software-commons/task-index) — Identify the human outcome that must be achieved, independently of the current tool.
-- [capability-index](https://github.com/software-commons/capability-index) — Define what a solution must be able to do in terms that demand and supply can share.
-- [context-index](https://github.com/software-commons/context-index) — Describe who does the work and where evidence applies.
-- [workflow-index](https://github.com/software-commons/workflow-index) — Represent how work gets done and which combinations of abilities can achieve it.
-- [software-index](https://github.com/software-commons/software-index) — Identify available products and the capabilities actually offered in each configuration.
-- [workload-index](https://github.com/software-commons/workload-index) — Specify how much work, of what mix, must be handled under which conditions.
-- [platform-index](https://github.com/software-commons/platform-index) — Identify the environment in which a product can execute.
-- [format-index](https://github.com/software-commons/format-index) — Define what data can be exchanged without loss of required meaning.
-- [protocol-index](https://github.com/software-commons/protocol-index) — Specify how endpoints communicate and coordinate behavior.
-- [failure-index](https://github.com/software-commons/failure-index) — Classify how software can fail and what consequences are possible.
-- [runtime-index](https://github.com/software-commons/runtime-index) — Identify versioned execution targets for comparing implementation behavior.
-- [integration-index](https://github.com/software-commons/integration-index) — Determine whether products can run together and exchange the required information.
-- [observation-index](https://github.com/software-commons/observation-index) — Preserve comparable observations about demand, supply and actual outcomes over time.
-
-```mermaid
-flowchart LR
-  Need["Tasks and context"] --> Flow["Workflows and workloads"]
-  Ability["Capabilities"] --> Flow
-  Ability --> Supply["Software products"]
-  Technical["Technical references and environments"] --> Compatibility["Integration conditions"]
-  Supply --> Compatibility
-  Measure["Measurement methods"] --> Evidence["Observations and evidence"]
-  Flow --> Evaluation["Scenario evaluation"]
-  Supply --> Evaluation
-  Compatibility --> Evaluation
-  Evidence --> Evaluation
-  Preferences["User requirements and preferences"] --> Evaluation
-  Evaluation --> Decisions["Selection and development decisions"]
-```
-
-## Dependencies
-
-Required inputs define the proposed combined baseline; they do not prevent independent research or simpler exploratory queries. Conditional inputs are mandatory when the specific question or claim activates them. External primary evidence is distinct from a dependency on a Commons dataset.
-
-### Required upstream data
-
-- [measurement-index](https://github.com/software-commons/measurement-index) — comparable metrics.
-- [task-index](https://github.com/software-commons/task-index) — objective and task.
-- [capability-index](https://github.com/software-commons/capability-index) — required and available abilities.
-- [context-index](https://github.com/software-commons/context-index) — population and applicability.
-- [workflow-index](https://github.com/software-commons/workflow-index) — alternative processes.
-- [software-index](https://github.com/software-commons/software-index) — actual alternatives.
-- [workload-index](https://github.com/software-commons/workload-index) — operating scale.
-- [observation-index](https://github.com/software-commons/observation-index) — observed effort, reach, cost and effects.
-
-### Conditional upstream data
-
-- [license-index](https://github.com/software-commons/license-index) — license constraints.
-- [computing-concept-index](https://github.com/software-commons/computing-concept-index) — technical meaning.
-- [specification-index](https://github.com/software-commons/specification-index) — standard compliance evidence.
-- [language-index](https://github.com/software-commons/language-index) — language requirements.
-- [platform-index](https://github.com/software-commons/platform-index) — deployment checks.
-- [format-index](https://github.com/software-commons/format-index) — exchange constraints.
-- [protocol-index](https://github.com/software-commons/protocol-index) — protocol requirements.
-- [failure-index](https://github.com/software-commons/failure-index) — risk analysis.
-- [runtime-index](https://github.com/software-commons/runtime-index) — runtime behavior.
-- [integration-index](https://github.com/software-commons/integration-index) — compositions and compatibility.
-
-### Independent external evidence
-
-Atlas should use authorized index releases and their evidence trails, approved mappings, user-provided scenario assumptions and explicitly versioned analytical methods. External sources may be consulted under applicable rights and review rules. No downstream index depends on Atlas conclusions.
+[Software Commons knowledge architecture](https://github.com/software-commons/.github/blob/main/docs/KNOWLEDGE_ARCHITECTURE.md)
 
 ## Practical examples
 
@@ -115,6 +46,6 @@ Atlas should distinguish established facts, empirical observations, derived conc
 
 Reproducible evaluations should pin input releases, mappings, models and scenario versions, retain evidence attribution and allow prior results to be replayed. Sensitivity analysis should show how results change with workload, costs, uncertain evidence and user preferences. Binding constraints are assessed before optional user-weighted tradeoffs; a preference-weighted score is not a universal ranking.
 
-## Governance and independence
+## Decision scope
 
-Atlas is a downstream analytical product with a separate governance boundary. The indexes own their domain identities and qualified assertions; Atlas owns decision models and scenario-specific derived conclusions. The [Software Commons mission](https://github.com/software-commons/.github/blob/main/docs/MISSION.md), [index policy](https://github.com/software-commons/.github/blob/main/docs/INDEX_POLICY.md), [index repository standard](https://github.com/software-commons/.github/blob/main/docs/standards/INDEX_REPOSITORY_STANDARD.md) and [evidence standard](https://github.com/software-commons/.github/blob/main/docs/standards/EVIDENCE_STANDARD.md) describe the existing governance. The relationship between the proposed product and the current organizational mission remains a governance question; this README does not change that mission.
+Atlas would own its scenario models, methods and explanations. Use authorized releases, reviewed mappings and explicit assumptions. The proposal leaves the [mission](https://github.com/software-commons/.github/blob/main/docs/MISSION.md) unchanged. Its governance status remains open.
