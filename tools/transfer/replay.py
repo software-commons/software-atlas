@@ -119,7 +119,7 @@ def read_example(kit, name):
 
 def compare_examples(kit, fixtures, findings):
     """Compare independent assumptions with an unapproved direct index request."""
-    check(version("software-commons-atlas") == "0.1.0.dev3", "Use the matching Atlas environment")
+    check(version("software-commons-atlas") == "0.1.0.dev4", "Use the matching Atlas environment")
     operation = "transfer"
     engine = fixtures.engines[operation]
     identity = engine.identity
