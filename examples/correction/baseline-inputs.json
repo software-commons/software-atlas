@@ -1,0 +1,79 @@
+{
+  "capability": {
+    "dataset": "capability-index-fixture-satisfy-contract",
+    "edition": "0.1.0",
+    "file": "fixtures/satisfy-contract/knowledge.json",
+    "raw_sha256": "db2f3527f2d6239a02e7c10c91c69092ca0719dc5ae612b53d3e9fae52d4cc18",
+    "repo": "capability-index",
+    "revision": "17c1d2504c16b5e6078d8d5a280e96eec5f6b873",
+    "scope": "fixture",
+    "sha256": "ca2af166ef307eb2e67ffdf2b6c8a1ebf76143a655810929e057f68b1b88c0c2",
+    "size": 4377
+  },
+  "context": {
+    "dataset": "context-index",
+    "edition": "1.0.0",
+    "file": "knowledge/knowledge.json",
+    "raw_sha256": "16f69f41b0ebc31e0f645f8da37d977f77733cc0bed533a8ec24fd6041d568fb",
+    "repo": "context-index",
+    "revision": "eadf8c561e1ac4884b10f6dad0514ada9f1df5d1",
+    "scope": "historical-replay",
+    "sha256": "16f69f41b0ebc31e0f645f8da37d977f77733cc0bed533a8ec24fd6041d568fb",
+    "size": 783497
+  },
+  "observation": {
+    "dataset": "observation-index-fixture-comparable-series",
+    "edition": "0.1.0",
+    "file": "fixtures/comparable-series/knowledge.json",
+    "raw_sha256": "5a69c7467a2214d7d51af44deb884bfa7185e6f4c2691d0660f5788b0fe9edb6",
+    "repo": "observation-index",
+    "revision": "b7d8730bd0d68fbc36e87852f2da14dfa4d80b3e",
+    "scope": "fixture",
+    "sha256": "cb3dab4871f4ce86f1ae2508143d5c3356151c27cbdaf534ba8f9ae67c2d9a06",
+    "size": 5225
+  },
+  "software": {
+    "dataset": "software-index-fixture-match-product",
+    "edition": "0.1.0",
+    "file": "fixtures/match-product/knowledge.json",
+    "raw_sha256": "d1845d4b959fafecf09a3c173425718d8d729bdbe85e20b140b512348c1e1e57",
+    "repo": "software-index",
+    "revision": "b68886559ee0e168e88eda751f50d5a7e6a12751",
+    "scope": "fixture",
+    "sha256": "dcbf44ae92c848f974fde16fba992316ef2d97bb900ecb08fdc9ce3addffece7",
+    "size": 4393
+  },
+  "task": {
+    "dataset": "task-index",
+    "edition": "1.0.2",
+    "file": "knowledge/knowledge.json",
+    "raw_sha256": "37ba0116aaee665b7edef568686271b5404338b0d6cb65af06b1ce2208909723",
+    "repo": "task-index",
+    "revision": "8f86a7b9111d10138da4b0b1ce0c285843858295",
+    "scope": "candidate",
+    "sha256": "37ba0116aaee665b7edef568686271b5404338b0d6cb65af06b1ce2208909723",
+    "size": 2063501
+  },
+  "workflow": {
+    "dataset": "workflow-index-fixture-allow-handoff",
+    "edition": "0.1.0",
+    "file": "fixtures/allow-handoff/knowledge.json",
+    "raw_sha256": "f4aeaa26a17d67e38e9b7c4e35a9b20c84e46e8ef9130c71586b4a8a03344044",
+    "repo": "workflow-index",
+    "revision": "d51ff7d2de9b2eb9f5b1ee164dc8b9664a6adc88",
+    "scope": "fixture",
+    "sha256": "a000ad675a65fa61f7b4294cd640ae8b45ae598e5c4f796637f6afe96c50d45d",
+    "size": 4120
+  },
+  "workload": {
+    "dataset": "workload-index-fixture-serve-mix",
+    "edition": "0.1.0",
+    "file": "fixtures/serve-mix/knowledge.json",
+    "raw_sha256": "c02cf8a811a76bb880467410cae7ba52d91468110c176de0173fa5de08939dfc",
+    "repo": "workload-index",
+    "revision": "c819f5b5ba3ff975571766fc52aa4b22053f033d",
+    "scope": "fixture",
+    "sha256": "0534245c4d0ed6cf8be4e958857bdad7edb2636515ba471b42458c6b4d3857fa",
+    "size": 3287
+  }
+}

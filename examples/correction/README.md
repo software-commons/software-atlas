@@ -12,6 +12,10 @@ reader answer can illuminate the exercise, but supplies no Atlas decision.
 The expected mappings are proposals for independent host review. They grant
 no approval and the scenario has no field for choosing local files.
 
+To compare all eight core domains after import, run the separate
+[historical baseline exercise](baseline.md). It preserves the five attempts,
+shows which inputs are missing and keeps the Measurement question open.
+
 ## Reproduce the correction exercise
 
 In a shell at the Atlas root with the four exact index checkouts as siblings,
