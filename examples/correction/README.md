@@ -15,6 +15,9 @@ no approval and the scenario has no field for choosing local files.
 To compare all eight core domains after import, run the separate
 [historical baseline exercise](baseline.md). It preserves the five attempts,
 shows which inputs are missing and keeps the Measurement question open.
+The [development exercise](development.md) adds a proposed review aid.
+See why a comparison is withheld and test when an independently simulated
+improvement could cover its costs.
 
 ## Reproduce the correction exercise
 
