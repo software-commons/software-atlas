@@ -21,6 +21,22 @@ Use total costs for actual expense estimates. Each eligible proposal is
 compared separately with every leading existing option. Check capacity
 and other requirements again at the calculated break-even volume.
 
+## Which existing option sets the threshold?
+
+For each proposal with a comparison, read the two horizontal bars from
+zero through the last comparable monthly volume. Each band shows whether
+the proposal covers its cost against all, some or none of the leading
+options. A gap means no comparison is available. The lower bar includes
+preference credits. A tie on ranking cost can hide a difference in cash.
+
+Open **Inspect savings against each leader** to see each tied option
+separately. The table gives exact inclusive endpoints, including intervals
+only one unit wide and volumes beyond the final estimate. Read the
+amounts in order of increasing volume. Negative savings indicate a higher
+cost on that measure. Preference credits have no effect on cash expense.
+The original trial volume is marked. Other volumes keep the evidence,
+prices and preferences fixed and need fresh review before use.
+
 From Python, call the renderer with the complete evaluation result.
 
 ```python

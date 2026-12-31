@@ -56,7 +56,7 @@ The minimum among eligible existing alternatives wins conditionally, retaining
 all ties. No eligible alternative yields abstention. Results say nothing about
 choices omitted from the scenario.
 
-Atlas 0.1.0.dev3 keeps amounts within ±9,007,199,254,740,991 minor units.
+Atlas 0.1.0.dev4 keeps amounts within ±9,007,199,254,740,991 minor units.
 If a trial exceeds the limit, including when comparing two individually
 valid ranking costs, evaluation stops. Sensitivity analysis marks such
 volumes outside the original trial as `out-of-range`.

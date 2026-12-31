@@ -56,6 +56,22 @@ tr:target{outline:2px solid var(--accent);outline-offset:-2px}
  padding:.8rem .6rem;border-bottom:1px solid var(--line)}
 .issues p+p{margin-top:.35rem}
 .comparison{border-left:.22rem solid var(--accent);padding:.25rem 1.1rem;background:#f0f5f2;margin:1rem 0}
+.volume-chart{border:1px solid var(--line);padding:1rem 1.15rem;margin:1rem 0 .35rem;
+ display:grid;grid-template-columns:minmax(7.5rem,auto) 1fr;align-items:center;gap:.75rem 1rem;
+ background:white;break-inside:avoid;font-size:.92rem;font-variant-numeric:tabular-nums}
+.volume-axis{grid-column:1/-1;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.4rem}
+.bands{display:flex;height:1.2rem;overflow:hidden;border-radius:.25rem;background:#e3e8e7}
+.band-key{grid-column:1/-1;display:flex;gap:.4rem;align-items:center;flex-wrap:wrap;margin-top:.35rem;
+ font-size:.84rem;color:var(--muted)}
+.band-key span{width:.85rem;height:.85rem;border-radius:2px;margin-left:.5rem}
+.band-key span:first-child{margin-left:0}
+.band-all{background:#006652}
+.band-some{background:repeating-linear-gradient(135deg,#e8ad45 0 4px,#fae2af 4px 7px)}
+.band-none{background:#c7d3d5}
+.band-gap{background:repeating-linear-gradient(45deg,#fff 0 3px,#79858c 3px 4px)}
+.partial{border-left:4px solid #c68520;background:#fff5df;padding:.85rem 1rem}
+@media(max-width:38rem){.volume-chart{grid-template-columns:1fr;gap:.55rem;padding:.8rem}
+ .band-key{display:grid;grid-template-columns:auto 1fr auto 1fr}.band-key span{margin-left:0}}
 .comparison h4{margin-top:.65rem}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem 1.1rem;margin:.75rem 0}
 dd{margin:0;font-weight:600}
@@ -232,7 +248,73 @@ def _reason_entries(option, row, checks, trial, names, anchor):
     return "".join(parts)
 
 
-def _intervals(analysis, name):
+def _volume_detail(projection, volume, bounds, money):
+    """Use the exact inclusive spans from sensitivity, including single-volume ties."""
+    spans = projection["intervals"]
+    end = max(row["maximum"] for row in spans if row["status"] == "estimate")
+    metrics = [("Cash", "netSavings"), ("After preferences", "preferenceAdjustedSavings")]
+
+    def lane(label, metric):
+        parts = []
+        for row in spans:
+            if row["minimum"] > end:
+                break
+            values = [c[metric]["atMinimum"] for c in row["comparisons"].values()]
+            count = sum(value >= 0 for value in values)
+            state = ("gap" if not values else "all" if count == len(values)
+                     else "some" if count else "none")
+            size = row["maximum"] - row["minimum"] + 1
+            if parts and parts[-1][0] == state:
+                parts[-1][1] += size
+            else:
+                parts.append([state, size])
+        segments = "".join(f'<span class="band-{state}" style="flex:{size} 0 0"></span>'
+                           for state, size in parts)
+        return f'<div>{label}</div><div class="bands">{segments}</div>'
+
+    def amount(delta):
+        left, right = delta["atMinimum"], delta["atMaximum"]
+        return money(left) if left == right else f"{money(left)} to {money(right)}"
+
+    unavailable = {"excluded": "Excluded", "unresolved": "Unresolved",
+                   "out-of-range": "Outside numeric range", "no-baseline": "No eligible baseline"}
+    rows, split = [], []
+    for row in spans:
+        label = bounds(row)
+        if row["minimum"] <= volume <= row["maximum"]:
+            label += "<small>Includes trial volume</small>"
+        if row["status"] != "estimate":
+            rows.append(("", "", [label, unavailable[row["status"]], "—", "—"]))
+            continue
+        for key, comparison in row["comparisons"].items():
+            rows.append(("", "", [label, _text(key), *(amount(comparison[m]) for _, m in metrics)]))
+        flags = [c["netSavings"]["atMinimum"] >= 0 for c in row["comparisons"].values()]
+        if any(flags) and not all(flags):
+            split.append(bounds(row))
+
+    warning = ""
+    if split:
+        warning = ('<p class="partial"><strong>Cash savings depend on the tie.</strong> '
+                   'The proposal covers its cost against some leading choices and falls short '
+                   'against others at these monthly volumes. ' + ", ".join(split) + '.</p>')
+    lanes = "".join(lane(label, key) for label, key in metrics)
+    return (warning + '<div class="volume-chart" aria-hidden="true">'
+            f'<div class="volume-axis"><strong>Break-even by monthly volume</strong><span>0 through {_num(end)}</span></div>'
+            + lanes + '<div class="band-key"><span class="band-all"></span>All leaders'
+            '<span class="band-some"></span>Some leaders<span class="band-none"></span>None'
+            '<span class="band-gap"></span>No comparison</div></div>'
+            '<p class="note">The bars end at the last comparable volume. Narrow intervals may be '
+            'too small to see. Check exact limits below.</p>'
+            '<details><summary>Inspect savings against each leader</summary>'
+            '<p class="note">Each row shows savings over the full horizon at the first and last '
+            'monthly volumes in the interval. One amount means the endpoints agree. Negative amounts '
+            'indicate a higher cost on that measure. A dash indicates no estimate.</p>'
+            + _table("Proposal savings by monthly volume",
+                     ["Monthly volume", "Leader or reason", "Cash", "After preferences"], rows)
+            + '</details>')
+
+
+def _intervals(analysis, name, money):
     """Intervals change as incumbents, constraints and ties change."""
     def bounds(row):
         low, high = row["minimum"], row["maximum"]
@@ -250,7 +332,8 @@ def _intervals(analysis, name):
             '<p class="note">Savings must reach zero or more against every leading existing option. '
             'Both endpoints are included. The leader can change with volume. Prices, ratings and '
               'evidence are held fixed. Other volumes are hypothetical and require fresh review.</p>'
-            '<details><summary>See how the existing leaders change</summary>' +
+            + _volume_detail(analysis["proposals"][name], analysis["volume"], bounds, money)
+            + '<details><summary>See how the existing leaders change</summary>' +
             _table("Existing leaders by monthly volume", ["Monthly volume", "Leaders", "Outcome"], rows)
             + '</details>')
 
@@ -370,7 +453,7 @@ def render(report):
             if comparisons or any(row["status"] == "estimate" for row in projected["intervals"]):
                 if not comparisons:
                     page.append('<h3>Other volumes for ' + _text(name) + '</h3>')
-                page.append(_intervals(analysis[trial["id"]], name))
+                page.append(_intervals(analysis[trial["id"]], name, money))
         if issues:
             page.append("<h3>Why some options are unranked</h3>"
                         '<p class="note">A failed requirement excludes an option. A gap leaves the '

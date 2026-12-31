@@ -36,6 +36,49 @@ def trial(data):
 
 
 class VolumeTests(unittest.TestCase):
+    def test_volume_report_distinguishes_partial_ties(self):
+        from software_atlas.html_report import render
+        data = scenario(option("A", "current", 10, 1, 8),
+                        option("B", "product", 20, 1, 10, rating=2),
+                        option("P", "proposal", 15, 1, 7, rating=1), weight=5)
+        page = render(evaluate(data))
+        self.assertIn("Cash savings depend on the tie.", page)
+        self.assertIn('class="band-some" style="flex:8 0 0"', page)
+        self.assertIn('class="band-all" style="flex:8 0 0"', page)
+        table = page.split('aria-label="Proposal savings by monthly volume"')[1].split("</table>")[0]
+        self.assertEqual(table.count("Includes trial volume"), 2)
+        self.assertIn("−$0.05", table)
+        self.assertIn(">$0.05<", table)
+        self.assertEqual(table.count(">$0<"), 2)
+        self.assertIn("Excluded", table)
+
+    def test_volume_report_retains_zero_and_noncontiguous_windows(self):
+        from software_atlas.html_report import render
+        data = scenario(option("A", "current", 0, 8, 4),
+                        option("B", "product", 30, 0, 9),
+                        option("C", "simpler", 55, 0, 16),
+                        option("P", "proposal", 8, 4, 20), volume=18)
+        page = render(evaluate(data))
+        self.assertIn("0 through 16", page)
+        self.assertIn("2–5, 10–11", page)
+        self.assertIn("17–20<small>Includes trial volume", page)
+        self.assertIn("No eligible baseline", page)
+        self.assertNotIn("Cash savings depend on the tie.", page)
+        data["alternatives"][-1]["capacity"] = 0
+        page = render(evaluate(data))
+        self.assertIn("0 through 0", page)
+        self.assertIn('class="band-none" style="flex:1 0 0"', page)
+
+    def test_volume_report_unavailable_and_extreme(self):
+        from software_atlas.html_report import render
+        data = scenario(option("A", "current", 10, 0, MAX),
+                        option("P", "proposal", 5, 0, None))
+        self.assertNotIn('class="volume-chart"', render(evaluate(data)))
+        data["alternatives"][-1]["capacity"] = MAX
+        page = render(evaluate(data))
+        self.assertIn("0 through 9,007,199,254,740,991", page)
+        self.assertIn('class="band-all" style="flex:9007199254740992 0 0"', page)
+
     def test_html_shows_other_volumes_even_when_trial_abstains(self):
         from software_atlas.html_report import render
         data = scenario(option("A", "current", 40, 1, 10),
