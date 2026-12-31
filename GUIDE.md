@@ -24,6 +24,20 @@ File exports use UTF-8 and require a new path. Choose a private location
 outside the checkout for your scenarios and results. The CLI limits each
 scenario, mapping file and approval receipt to 8 MiB.
 
+### Supplying more than one input
+
+Starting with 0.1.0.dev5, spell out each option. Supply at most one
+`--format`, one `--output` and one mapping choice. Use `--inspect-mapping`
+to see labels or `--mapping` with the exact trusted file digest. Earlier
+clients could silently take the last value when an option was repeated.
+Keep separate evaluations in separate commands. A digest alone grants
+no approval.
+
+Repeat `--package` for distinct local tokens. A corresponding `--approval`
+uses the same token. Each token may occur once per list. Atlas rejects
+repeated values and duplicate tokens before reading a scenario, package
+or receipt, or creating a report. Existing reports remain untouched.
+
 ## Make a scenario
 
 Copy [the invoice example](examples/invoices.json). All business cases are synthetic.
@@ -56,7 +70,7 @@ The minimum among eligible existing alternatives wins conditionally, retaining
 all ties. No eligible alternative yields abstention. Results say nothing about
 choices omitted from the scenario.
 
-Atlas 0.1.0.dev4 keeps amounts within ±9,007,199,254,740,991 minor units.
+Atlas 0.1.0.dev5 keeps amounts within ±9,007,199,254,740,991 minor units.
 If a trial exceeds the limit, including when comparing two individually
 valid ranking costs, evaluation stops. Sensitivity analysis marks such
 volumes outside the original trial as `out-of-range`.

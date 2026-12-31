@@ -7,7 +7,7 @@ are involved. Both endpoints, product descriptions and calendars are invented.
 
 ## Run the exercise
 
-Use Python 3.11 or later with SQLite. Install Atlas 0.1.0.dev4 and Commons
+Use Python 3.11 or later with SQLite. Install Atlas 0.1.0.dev5 and Commons
 Engine 1.2.0 as described in the [guide](../../GUIDE.md). Keep the two
 intact private archives one directory above the source checkout. Run these
 commands from the checkout with your virtual environment active.
