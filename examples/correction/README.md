@@ -30,6 +30,46 @@ individual premise statuses and gaps. The 25 checks include Boolean and
 named outcomes. In mapping.json, null decisions keep all of them outside
 the ranking. Engine nulls always remain unresolved.
 
+## What happens when one edition changes?
+
+Use the [checkout example](compare_editions.py) to inspect the same ten Task
+requests against two historical candidates. All five alternatives return
+the same eligibility and assessment values on both runs. Every request
+has a different evidence digest. For example, the supervisor queue still
+returns `unknown` and `partial`. Neither answer can clear a constraint.
+
+Install the [Atlas environment](../../GUIDE.md) with Engine 1.2.0. Use two
+authorized local copies of the exact Task Index `knowledge/knowledge.json`
+file from [1.0.1](https://github.com/software-commons/task-index/tree/ae54fc47a51a33d6470db67b85ace83ea6d4f091)
+and [1.0.2](https://github.com/software-commons/task-index/tree/325c8545cec35b4c2e740611818f2d0c5a1350df).
+From the Atlas root, substitute their paths in this command.
+
+```sh
+python -I -B examples/correction/compare_editions.py ../ti-02/knowledge/knowledge.json ../ti-03/knowledge/knowledge.json
+```
+
+Add `--json` for the input and operation fingerprints, the evidence
+comparisons and a blank decision template for all 25 questions. The
+evidence hash covers the evidence object in the single trace entry,
+separately from the document identity. Both versions use the same
+operation definitions and inputs for these ten calls. The example
+requires those exact files in that order. It reads them locally and
+writes only to standard output on success.
+
+The script reconstructs the earlier scenario in memory by changing only
+the Task edition and document digest. The other 15 requests keep their
+pins. Their packages are deliberately omitted to isolate this change.
+The same installed application runs both scenarios. Both trials abstain
+each time. The earlier draft fails against the new scenario, even when the
+returned values agree. Changing only its scenario fingerprint would leave
+ten stale request fingerprints. Start with a fresh template, verify all
+premises and seek a separate review before relying on any interpretation.
+
+This rehearsal covers only these operations and inputs. It grants no
+approval, carries over no decisions, and cannot establish compatibility
+for other calls or the availability of a public release. Retain the Task
+Index notices, attribution and upstream restrictions described below.
+
 ## Exercise design
 
 
