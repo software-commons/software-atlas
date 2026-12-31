@@ -1,12 +1,12 @@
 # Software Atlas
 
-Software Atlas is a proposed decision-support product for understanding software alternatives and opportunities to create or improve software. It brings independently maintained Software Commons knowledge together with a user's specific objectives, constraints, context and preferences, while preserving the sources and uncertainty behind each conclusion.
+Software Atlas is a local application for comparing software alternatives and evaluating proposed improvements. It combines scenario inputs with a user's objectives, constraints and preferences. The result depends on the user's assumptions and the evidence available for that scenario.
 
 ## Development status
 
 The [local evaluation client](GUIDE.md) compares alternatives and proposed improvements using explicit scenario inputs. Run three synthetic scenarios offline, inspect the [HTML report](report.md) or calculate [break-even windows](sensitivity.md) as preferences and capacity change the result.
 
-The [CSV correction exercise](examples/correction/README.md) adds 25 requests across four candidate indexes. It explains why both trials withhold a recommendation, even when some readers return positive answers. Governance, independent qualification and approved release mappings remain open.
+The [CSV correction exercise](examples/correction/README.md) adds 25 requests across four candidate indexes. It explains why both trials withhold a recommendation, even when some readers return positive answers. Production use still requires authorized inputs, independently qualified releases and reviewed mappings.
 
 ## Vision
 
@@ -50,7 +50,20 @@ Reproducible evaluations should pin input releases, mappings, models and scenari
 
 ## Decision scope
 
-Atlas would own its scenario models, methods and explanations. Use authorized releases, reviewed mappings and explicit assumptions. The proposal leaves the [mission](https://github.com/software-commons/.github/blob/main/docs/MISSION.md) unchanged. Its governance status remains open.
+Atlas follows the [Software Commons application decision](https://github.com/software-commons/.github/blob/0917e061d93aca0b248edc128a0b27f760a32c02/docs/decisions/SOFTWARE_ATLAS.md). Atlas maintains scenario formats, calculations, explanations and exports. Indexes maintain their records. Commons Engine interprets the shared rules. Users choose objectives and preferences and decide how to act. Keep private scenarios and reports local. A conditional ranking cannot establish a domain fact or an endorsement.
+
+### Why a different option can lead
+
+After [installing the client](GUIDE.md), run `software-atlas examples/improvement.json --format json` from the checkout. Compare the first two trials in this [synthetic invoice scenario](examples/improvement.json). Both process 12,000 invoices per month for twelve months. The only change to the calculation is the weight given to familiarity.
+
+| Existing option | Estimated expense including transition | Ranking cost in `stated` | Ranking cost in `training-limited` |
+| --- | ---: | ---: | ---: |
+| `verified-path` | $97,000 | $97,000 | $85,000 |
+| `drop-reentry` | $106,960 | $106,960 | $79,960 |
+
+All amounts in the table are USD. The JSON stores cents. Subtract `preferenceCredit` from `total` to get `adjustedCost`. The simpler process moves into first place because familiarity counts more. It still costs an estimated $9,960 more over the year. A preference credit saves no cash.
+
+The proposed `new-routing` path stays outside the set of existing alternatives. Its estimated $4,900 saving against `verified-path` in the first trial depends on the hypothetical improvement. Use the [sensitivity analysis](sensitivity.md) to see what happens at other volumes.
 
 ## License and attribution
 
