@@ -51,19 +51,30 @@ def export(report, stream):
                                                              "preferenceCredit", "adjustedCost"))]))
 
 
+class _Once(argparse.Action):
+    """Do not let a later argument replace an explicit input or destination."""
+
+    def __call__(self, parser, namespace, values, option_string=None):
+        if getattr(namespace, self.dest) is not None:
+            raise argparse.ArgumentError(self, "supply only once")
+        setattr(namespace, self.dest, values)
+
+
 def main():
-    parser = argparse.ArgumentParser(description="Compare local scenarios and hypothetical improvements.")
+    parser = argparse.ArgumentParser(allow_abbrev=False, description="Compare local scenarios and hypothetical improvements.")
     parser.add_argument("scenario", type=Path)
     parser.add_argument("--package", action="append", nargs=3, default=[], metavar=("TOKEN", "DOMAIN", "PATH"))
     parser.add_argument("--approval", action="append", nargs=3, default=[],
                         metavar=("TOKEN", "RECEIPT", "TRUSTED_SHA256"))
     group = parser.add_mutually_exclusive_group()
-    group.add_argument("--inspect-mapping", type=Path, help="read outcome labels without review decisions")
-    group.add_argument("--mapping", nargs=2, metavar=("FILE", "TRUSTED_SHA256"))
-    parser.add_argument("--format", choices=("summary", "json", "csv", "html", "sensitivity", "template"),
-                        default="summary")
-    parser.add_argument("--output", type=Path, help="Create a new report file without overwriting an existing file")
+    group.add_argument("--inspect-mapping", action=_Once, type=Path, help="read outcome labels without review decisions")
+    group.add_argument("--mapping", action=_Once, nargs=2, metavar=("FILE", "TRUSTED_SHA256"))
+    parser.add_argument("--format", action=_Once, choices=("summary", "json", "csv", "html", "sensitivity", "template"))
+    parser.add_argument("--output", action=_Once, type=Path, help="Create a new report file without overwriting an existing file")
     args = parser.parse_args()
+    for label, entries in (("package", args.package), ("approval", args.approval)):
+        if len({row[0] for row in entries}) != len(entries):
+            parser.error("Duplicate " + label + " token")
     try:
         mapping = None
         if args.inspect_mapping:
